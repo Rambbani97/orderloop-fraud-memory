@@ -323,21 +323,20 @@ results/
   significance.json    significance tests
   fraud-datapack.json  the one shared datapack (orderloop-fraud-1)
   hitl_queue.json      HITL queue + audit log (3 proposals, 1 approved)
-render.yaml       Render Blueprint (free-tier web service)
 ```
 
-> Note: `docs/ARCHITECTURE.md` and `docs/METHODOLOGY.md` still carry the
-> Theme 2 (support-ticket) text and have not been rewritten for the Fraud
-> theme yet; the README above is the current description. `render.yaml`
-> references `app.server`, which is not present in this tree — the demo
-> deploy is not currently wired up.
+> Note: `docs/ARCHITECTURE.md` and `docs/METHODOLOGY.md` are written
+> for the Fraud theme (Challenge 3). There is no Render deployment for
+> this submission — the demo is a static site on Hugging Face Static
+> Space, so `render.yaml` was removed (it referenced `app.server`,
+> which does not exist in this tree).
 
 ## Rules that are load-bearing
 
 - Ground truth is never readable by the agent — only scenario + KB +
   HITL-formed memory.
-- Condition FRAUD does exactly **one** `context_search` per scenario,
-  before any action.
+- Condition FRAUD does exactly **one** `context_search` per agent per
+  scenario (3 per scenario), before any action.
 - Only human-approved patterns become memory. Agents never approve their
   own.
 - 3 runs per condition; run 1 is the headline, runs 2–3 are replication.
