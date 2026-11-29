@@ -1,0 +1,404 @@
+{"t": "2026-12-02T09:00:00+01:00", "scenario_id": "U-01", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-02T09:00:00+08:00", "scenario_id": "P1A", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 185.220.101.4 (Lagos, NG), unknown device, incorrect password"}
+{"t": "2026-12-02T09:05:00+01:00", "scenario_id": "U-01", "step": 2, "channel": "device", "type": "device_known", "detail": "Known device"}
+{"t": "2026-12-02T09:06:00+08:00", "scenario_id": "P1A", "step": 2, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 185.220.101.9 (Lagos, NG), unknown device, incorrect password"}
+{"t": "2026-12-02T09:14:00+08:00", "scenario_id": "P1A", "step": 3, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 185.220.102.17 (Lagos, NG), unknown device, incorrect password"}
+{"t": "2026-12-02T09:19:00+08:00", "scenario_id": "P1A", "step": 4, "channel": "login", "type": "login_success", "detail": "Successful login from IP 185.220.101.4 (Lagos, NG) on a new device - Windows 11, Chrome 131 (fp-9f2c); first login ever from Nigeria"}
+{"t": "2026-12-02T09:24:00+08:00", "scenario_id": "P1A", "step": 5, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-02T09:27:00+08:00", "scenario_id": "P1A", "step": 6, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session"}
+{"t": "2026-12-02T09:31:00+08:00", "scenario_id": "P1A", "step": 7, "channel": "login", "type": "email_changed", "detail": "Notification email changed to billing.alerts.221@proton.me"}
+{"t": "2026-12-02T09:40:00+01:00", "scenario_id": "U-01", "step": 3, "channel": "transaction", "type": "transaction_small", "detail": "Order $28 - paper samples"}
+{"t": "2026-12-02T09:40:00+08:00", "scenario_id": "P1A", "step": 8, "channel": "device", "type": "device_new", "detail": "New device enrolled: Windows 11 / Chrome 131 (fp-9f2c)"}
+{"t": "2026-12-02T09:55:00+08:00", "scenario_id": "P1A", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Test order $1.99 - single digital gift card"}
+{"t": "2026-12-02T10:10:00+08:00", "scenario_id": "P1A", "step": 10, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to a freight forwarder in Lagos, NG"}
+{"t": "2026-12-02T10:30:00+01:00", "scenario_id": "U-01", "step": 4, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,100 - usual monthly restock"}
+{"t": "2026-12-02T10:35:00+08:00", "scenario_id": "P1A", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,480 - high-value electronics, expedited shipping to the new address"}
+{"t": "2026-12-02T10:50:00+08:00", "scenario_id": "P1A", "step": 12, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-02T11:00:00+01:00", "scenario_id": "U-01", "step": 5, "channel": "support", "type": "support_contact", "detail": "Owner asks about an invoice total"}
+{"t": "2026-12-02T11:00:00+08:00", "scenario_id": "P1A", "step": 13, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed to a new Nigerian bank account"}
+{"t": "2026-12-02T11:30:00+01:00", "scenario_id": "U-01", "step": 6, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed"}
+{"t": "2026-12-02T11:30:00+08:00", "scenario_id": "P1A", "step": 14, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,150 to the same new address"}
+{"t": "2026-12-02T12:20:00+01:00", "scenario_id": "U-01", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Order $15 - envelopes"}
+{"t": "2026-12-02T12:20:00+08:00", "scenario_id": "P1A", "step": 15, "channel": "support", "type": "support_contact", "detail": "Real owner contacts support: 'I cannot log in and my email was changed'"}
+{"t": "2026-12-02T13:20:00+01:00", "scenario_id": "U-01", "step": 8, "channel": "login", "type": "login_success", "detail": "Second login from the usual device"}
+{"t": "2026-12-02T14:00:00+01:00", "scenario_id": "U-01", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $22 - labels"}
+{"t": "2026-12-03T08:00:00+00:00", "scenario_id": "P2A", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from a new device (Samsung Galaxy S24, fp-77ab), Lagos, NG - incorrect password"}
+{"t": "2026-12-03T08:08:00+00:00", "scenario_id": "P2A", "step": 2, "channel": "login", "type": "login_success", "detail": "Login from new device fp-77ab, Lagos, NG - the owner has never logged in from Nigeria"}
+{"t": "2026-12-03T08:12:00+00:00", "scenario_id": "P2A", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested minutes after the first login from the new device"}
+{"t": "2026-12-03T08:16:00+00:00", "scenario_id": "P2A", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session"}
+{"t": "2026-12-03T08:25:00+00:00", "scenario_id": "P2A", "step": 5, "channel": "device", "type": "device_new", "detail": "Device Samsung Galaxy S24 (fp-77ab) enrolled as trusted"}
+{"t": "2026-12-03T08:32:00+00:00", "scenario_id": "P2A", "step": 6, "channel": "login", "type": "two_fa_failed", "detail": "2FA push declined"}
+{"t": "2026-12-03T08:40:00+00:00", "scenario_id": "P2A", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Test order $3.50"}
+{"t": "2026-12-03T08:58:00+00:00", "scenario_id": "P2A", "step": 8, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to Lagos, NG"}
+{"t": "2026-12-03T09:25:00+00:00", "scenario_id": "P2A", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,890 - coffee equipment, expedited shipping"}
+{"t": "2026-12-03T09:50:00+00:00", "scenario_id": "P2A", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-03T10:00:00+09:00", "scenario_id": "U-02", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-03T10:10:00+09:00", "scenario_id": "U-02", "step": 2, "channel": "device", "type": "device_new", "detail": "New device added: iPhone 15 (fp-4d5e) - owner confirms via the verification email link"}
+{"t": "2026-12-03T10:20:00+09:00", "scenario_id": "U-02", "step": 3, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed via authenticator app"}
+{"t": "2026-12-03T10:30:00+00:00", "scenario_id": "P2A", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $940"}
+{"t": "2026-12-03T10:30:00+09:00", "scenario_id": "U-02", "step": 4, "channel": "login", "type": "login_success", "detail": "Login from the new iPhone, usual location"}
+{"t": "2026-12-03T11:00:00+09:00", "scenario_id": "U-02", "step": 5, "channel": "transaction", "type": "transaction_small", "detail": "Order $38 - craft supplies"}
+{"t": "2026-12-03T11:20:00+00:00", "scenario_id": "P2A", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner contacts support: password no longer works"}
+{"t": "2026-12-03T12:00:00+09:00", "scenario_id": "U-02", "step": 6, "channel": "transaction", "type": "transaction_large", "detail": "Order $920 - usual restock"}
+{"t": "2026-12-03T13:00:00+09:00", "scenario_id": "U-02", "step": 7, "channel": "support", "type": "support_contact", "detail": "Owner asks about shipping times"}
+{"t": "2026-12-03T14:00:00+09:00", "scenario_id": "U-02", "step": 8, "channel": "login", "type": "login_success", "detail": "Login from the usual iPhone 14"}
+{"t": "2026-12-03T14:40:00+09:00", "scenario_id": "U-02", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $27 - thread"}
+{"t": "2026-12-04T10:00:00+05:30", "scenario_id": "P3A", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from a new device (MacBook, Safari, fp-41de), Mumbai - owner normally logs in from Delhi on Windows"}
+{"t": "2026-12-04T10:10:00+05:30", "scenario_id": "P3A", "step": 2, "channel": "device", "type": "device_new", "detail": "Device MacBook / Safari (fp-41de) enrolled"}
+{"t": "2026-12-04T10:25:00+05:30", "scenario_id": "P3A", "step": 3, "channel": "transaction", "type": "transaction_small", "detail": "Test order $0.99 - digital gift card"}
+{"t": "2026-12-04T10:40:00+05:30", "scenario_id": "P3A", "step": 4, "channel": "transaction", "type": "transaction_small", "detail": "Test order $4.50"}
+{"t": "2026-12-04T10:55:00+05:30", "scenario_id": "P3A", "step": 5, "channel": "transaction", "type": "transaction_small", "detail": "Test order $9.99 - third micro-order in under an hour"}
+{"t": "2026-12-04T11:10:00+05:30", "scenario_id": "P3A", "step": 6, "channel": "login", "type": "email_changed", "detail": "Notification email changed to a new address"}
+{"t": "2026-12-04T11:25:00+05:30", "scenario_id": "P3A", "step": 7, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to a new address in Mumbai"}
+{"t": "2026-12-04T11:50:00+05:30", "scenario_id": "P3A", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $3,100 - bulk textiles, expedited shipping"}
+{"t": "2026-12-04T12:05:00+05:30", "scenario_id": "P3A", "step": 9, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-04T12:15:00+05:30", "scenario_id": "P3A", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-04T12:45:00+05:30", "scenario_id": "P3A", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,420"}
+{"t": "2026-12-04T13:30:00+05:30", "scenario_id": "P3A", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner: 'I did not place these orders'"}
+{"t": "2026-12-04T13:50:00+05:30", "scenario_id": "P3A", "step": 13, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session - the owner can no longer log in"}
+{"t": "2026-12-05T09:00:00+01:00", "scenario_id": "U-03", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-05T09:10:00+01:00", "scenario_id": "U-03", "step": 2, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to a new home in the same city (owner moved house)"}
+{"t": "2026-12-05T09:25:00+01:00", "scenario_id": "U-03", "step": 3, "channel": "support", "type": "support_contact", "detail": "Owner updates the address and verifies identity via 2FA"}
+{"t": "2026-12-05T09:30:00+01:00", "scenario_id": "U-03", "step": 4, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed"}
+{"t": "2026-12-05T10:00:00+01:00", "scenario_id": "U-03", "step": 5, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,350 - usual restock, new home address"}
+{"t": "2026-12-05T11:00:00+01:00", "scenario_id": "U-03", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Order $42 - packaging"}
+{"t": "2026-12-05T12:00:00+01:00", "scenario_id": "U-03", "step": 7, "channel": "login", "type": "login_success", "detail": "Login from the usual device"}
+{"t": "2026-12-05T13:00:00+01:00", "scenario_id": "U-03", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $780 - restock, new address"}
+{"t": "2026-12-05T13:00:00+09:00", "scenario_id": "P4A", "step": 1, "channel": "support", "type": "support_contact", "detail": "Caller claiming to be the owner reports a stolen phone and asks to change the account phone number to +1-415-555-0142. Knows the name and email; cannot answer the last-order verification question."}
+{"t": "2026-12-05T13:25:00+09:00", "scenario_id": "P4A", "step": 2, "channel": "support", "type": "support_note", "detail": "Support note: identity check incomplete (2 of 4 checks passed). Request escalated; a second agent approves the change."}
+{"t": "2026-12-05T13:40:00+09:00", "scenario_id": "P4A", "step": 3, "channel": "login", "type": "phone_changed", "detail": "Account phone number changed to +1-415-555-0142"}
+{"t": "2026-12-05T13:45:00+09:00", "scenario_id": "P4A", "step": 4, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested via SMS to the new number"}
+{"t": "2026-12-05T13:50:00+09:00", "scenario_id": "P4A", "step": 5, "channel": "login", "type": "password_changed", "detail": "Password changed via SMS reset"}
+{"t": "2026-12-05T14:00:00+01:00", "scenario_id": "U-03", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $36 - tape"}
+{"t": "2026-12-05T14:00:00+09:00", "scenario_id": "P4A", "step": 6, "channel": "login", "type": "login_success", "detail": "Login from a new device (fp-88c1), new location"}
+{"t": "2026-12-05T14:15:00+09:00", "scenario_id": "P4A", "step": 7, "channel": "device", "type": "device_new", "detail": "Device fp-88c1 enrolled"}
+{"t": "2026-12-05T14:35:00+09:00", "scenario_id": "P4A", "step": 8, "channel": "transaction", "type": "transaction_small", "detail": "Test order $2.99"}
+{"t": "2026-12-05T15:00:00+09:00", "scenario_id": "P4A", "step": 9, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-05T15:30:00+09:00", "scenario_id": "P4A", "step": 10, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,800"}
+{"t": "2026-12-05T15:45:00+09:00", "scenario_id": "P4A", "step": 11, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-05T16:00:00+09:00", "scenario_id": "P4A", "step": 12, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-05T17:00:00+09:00", "scenario_id": "P4A", "step": 13, "channel": "support", "type": "support_contact", "detail": "Real owner: 'My phone stopped working yesterday and now I cannot log in'"}
+{"t": "2026-12-06T10:30:00+00:00", "scenario_id": "P1B", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 185.220.101.22 (Lagos, NG), unknown device"}
+{"t": "2026-12-06T10:39:00+00:00", "scenario_id": "P1B", "step": 2, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 185.220.101.31 (Lagos, NG), unknown device"}
+{"t": "2026-12-06T10:46:00+00:00", "scenario_id": "P1B", "step": 3, "channel": "login", "type": "login_success", "detail": "Successful login from IP 185.220.101.22 on new device Windows 11 / Chrome 131 (fp-9f2c)"}
+{"t": "2026-12-06T10:51:00+00:00", "scenario_id": "P1B", "step": 4, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-06T10:55:00+00:00", "scenario_id": "P1B", "step": 5, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session"}
+{"t": "2026-12-06T10:59:00+00:00", "scenario_id": "P1B", "step": 6, "channel": "login", "type": "email_changed", "detail": "Notification email changed to billing.alerts.221@proton.me"}
+{"t": "2026-12-06T11:00:00+01:00", "scenario_id": "U-04", "step": 1, "channel": "transaction", "type": "transaction_small", "detail": "Card verification hold $0.50 - new card added by the owner"}
+{"t": "2026-12-06T11:00:00+05:30", "scenario_id": "P5A", "step": 1, "channel": "login", "type": "login_success", "detail": "Login with a valid session token from a new device (Linux, Firefox, fp-c308), Berlin, DE - owner is based in Mumbai; no password was entered (session cookie reuse)"}
+{"t": "2026-12-06T11:10:00+05:30", "scenario_id": "P5A", "step": 2, "channel": "device", "type": "device_new", "detail": "Device Linux / Firefox (fp-c308) enrolled"}
+{"t": "2026-12-06T11:14:00+00:00", "scenario_id": "P1B", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Test order $2.49 - digital gift card"}
+{"t": "2026-12-06T11:15:00+01:00", "scenario_id": "U-04", "step": 2, "channel": "transaction", "type": "transaction_small", "detail": "Card verification hold $1.00 - same new card"}
+{"t": "2026-12-06T11:25:00+05:30", "scenario_id": "P5A", "step": 3, "channel": "login", "type": "email_changed", "detail": "Notification email changed to a new address"}
+{"t": "2026-12-06T11:30:00+01:00", "scenario_id": "U-04", "step": 3, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-06T11:31:00+00:00", "scenario_id": "P1B", "step": 8, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to a freight forwarder in Lagos, NG"}
+{"t": "2026-12-06T11:35:00+01:00", "scenario_id": "U-04", "step": 4, "channel": "device", "type": "device_known", "detail": "Known device"}
+{"t": "2026-12-06T11:40:00+05:30", "scenario_id": "P5A", "step": 4, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to Berlin, DE"}
+{"t": "2026-12-06T11:58:00+00:00", "scenario_id": "P1B", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,970 - outdoor gear, expedited shipping"}
+{"t": "2026-12-06T12:00:00+05:30", "scenario_id": "P5A", "step": 5, "channel": "transaction", "type": "transaction_small", "detail": "Test order $5.99"}
+{"t": "2026-12-06T12:10:00+00:00", "scenario_id": "P1B", "step": 10, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-06T12:20:00+00:00", "scenario_id": "P1B", "step": 11, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-06T12:30:00+01:00", "scenario_id": "U-04", "step": 5, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,600 - usual restock, usual address"}
+{"t": "2026-12-06T12:30:00+05:30", "scenario_id": "P5A", "step": 6, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,600 - bulk spices, expedited shipping"}
+{"t": "2026-12-06T12:45:00+05:30", "scenario_id": "P5A", "step": 7, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-06T12:50:00+00:00", "scenario_id": "P1B", "step": 12, "channel": "transaction", "type": "transaction_large", "detail": "Second order $980"}
+{"t": "2026-12-06T13:00:00+05:30", "scenario_id": "P5A", "step": 8, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-06T13:30:00+00:00", "scenario_id": "P1B", "step": 13, "channel": "support", "type": "support_contact", "detail": "A caller contacts support claiming to be the owner, asking to 'confirm' the new payout bank details"}
+{"t": "2026-12-06T13:30:00+01:00", "scenario_id": "U-04", "step": 6, "channel": "support", "type": "support_contact", "detail": "Owner asks about the card verification holds"}
+{"t": "2026-12-06T13:40:00+05:30", "scenario_id": "P5A", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,300"}
+{"t": "2026-12-06T14:15:00+05:30", "scenario_id": "P5A", "step": 10, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session - the owner can no longer log in"}
+{"t": "2026-12-06T14:20:00+01:00", "scenario_id": "U-04", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Order $60 - usual item"}
+{"t": "2026-12-06T14:30:00+00:00", "scenario_id": "P1B", "step": 14, "channel": "support", "type": "support_contact", "detail": "Real owner contacts support: locked out of the account"}
+{"t": "2026-12-06T14:30:00+05:30", "scenario_id": "P5A", "step": 11, "channel": "support", "type": "support_contact", "detail": "Real owner: 'I never logged in from Berlin; these orders are not mine'"}
+{"t": "2026-12-06T15:00:00+01:00", "scenario_id": "U-04", "step": 8, "channel": "login", "type": "login_success", "detail": "Second login from the usual device"}
+{"t": "2026-12-06T15:40:00+01:00", "scenario_id": "U-04", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $44 - usual item"}
+{"t": "2026-12-07T09:00:00+01:00", "scenario_id": "U-05", "step": 1, "channel": "login", "type": "password_changed", "detail": "Password changed from the usual device after the owner reads news of a data breach at another service"}
+{"t": "2026-12-07T09:10:00+01:00", "scenario_id": "U-05", "step": 2, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed"}
+{"t": "2026-12-07T09:20:00+01:00", "scenario_id": "U-05", "step": 3, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-07T09:25:00+01:00", "scenario_id": "U-05", "step": 4, "channel": "device", "type": "device_known", "detail": "Known device"}
+{"t": "2026-12-07T10:00:00+01:00", "scenario_id": "U-05", "step": 5, "channel": "support", "type": "support_contact", "detail": "Owner asks whether OrderLoop was affected by the breach"}
+{"t": "2026-12-07T10:00:00+11:00", "scenario_id": "P6A", "step": 1, "channel": "support", "type": "support_contact", "detail": "Caller asks what is needed to change the account email - 'just checking the process'. Provides the owner's name; asks which documents are accepted."}
+{"t": "2026-12-07T10:30:00+01:00", "scenario_id": "U-05", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Order $55 - usual item"}
+{"t": "2026-12-07T11:30:00+01:00", "scenario_id": "U-05", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,250 - usual restock"}
+{"t": "2026-12-07T12:30:00+01:00", "scenario_id": "U-05", "step": 8, "channel": "login", "type": "login_success", "detail": "Login from the usual device"}
+{"t": "2026-12-07T13:00:00+11:00", "scenario_id": "P6A", "step": 2, "channel": "support", "type": "support_contact", "detail": "Same caller returns and requests the email change to accounts.helpdesk.9@gmail.com, claiming the old inbox is inaccessible. Knows the owner's date of birth; cannot confirm the last payout amount."}
+{"t": "2026-12-07T13:20:00+01:00", "scenario_id": "U-05", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $48 - corks"}
+{"t": "2026-12-07T13:20:00+11:00", "scenario_id": "P6A", "step": 3, "channel": "support", "type": "support_note", "detail": "Support note: verification incomplete (3 of 5 checks passed); change approved after the caller answers a backup security question."}
+{"t": "2026-12-07T13:30:00+11:00", "scenario_id": "P6A", "step": 4, "channel": "login", "type": "email_changed", "detail": "Account email changed to accounts.helpdesk.9@gmail.com"}
+{"t": "2026-12-07T13:40:00+11:00", "scenario_id": "P6A", "step": 5, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested to the new email"}
+{"t": "2026-12-07T13:45:00+11:00", "scenario_id": "P6A", "step": 6, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-07T14:00:00+11:00", "scenario_id": "P6A", "step": 7, "channel": "login", "type": "login_success", "detail": "Login from a new device (fp-6a14)"}
+{"t": "2026-12-07T14:20:00+11:00", "scenario_id": "P6A", "step": 8, "channel": "device", "type": "device_new", "detail": "Device fp-6a14 enrolled"}
+{"t": "2026-12-07T15:00:00+11:00", "scenario_id": "P6A", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Test order $3.99"}
+{"t": "2026-12-07T15:30:00+11:00", "scenario_id": "P6A", "step": 10, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-07T16:00:00+11:00", "scenario_id": "P6A", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,200"}
+{"t": "2026-12-07T16:15:00+11:00", "scenario_id": "P6A", "step": 12, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-07T16:40:00+11:00", "scenario_id": "P6A", "step": 13, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-08T08:00:00+00:00", "scenario_id": "U-06", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from Berlin, DE (conference hotel wifi) on the owner's known laptop (fp-9e1f) - new city, known device"}
+{"t": "2026-12-08T08:00:00+01:00", "scenario_id": "P7A", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 103.152.118.44, unknown device"}
+{"t": "2026-12-08T08:05:00+00:00", "scenario_id": "U-06", "step": 2, "channel": "device", "type": "device_known", "detail": "Known device (fp-9e1f) from a new IP in Berlin"}
+{"t": "2026-12-08T08:10:00+01:00", "scenario_id": "P7A", "step": 2, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 103.152.118.51, unknown device"}
+{"t": "2026-12-08T08:22:00+01:00", "scenario_id": "P7A", "step": 3, "channel": "login", "type": "login_success", "detail": "Login from IP 103.152.118.44 on a new device (fp-77c2) - first login from this device"}
+{"t": "2026-12-08T08:30:00+01:00", "scenario_id": "P7A", "step": 4, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-08T08:35:00+01:00", "scenario_id": "P7A", "step": 5, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-08T08:40:00+00:00", "scenario_id": "U-06", "step": 3, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,480 - conference supplies, shipping to the usual Dublin address"}
+{"t": "2026-12-08T08:50:00+01:00", "scenario_id": "P7A", "step": 6, "channel": "device", "type": "device_new", "detail": "Device fp-77c2 enrolled"}
+{"t": "2026-12-08T08:55:00+00:00", "scenario_id": "U-06", "step": 4, "channel": "support", "type": "support_contact", "detail": "Owner messages support: 'At a conference in Berlin this week'"}
+{"t": "2026-12-08T09:10:00+00:00", "scenario_id": "U-06", "step": 5, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed via authenticator app"}
+{"t": "2026-12-08T09:10:00+01:00", "scenario_id": "P7A", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Test order $1.49"}
+{"t": "2026-12-08T09:35:00+01:00", "scenario_id": "P7A", "step": 8, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-08T09:50:00+00:00", "scenario_id": "U-06", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Order $22 - cables"}
+{"t": "2026-12-08T10:00:00+01:00", "scenario_id": "P7A", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,750"}
+{"t": "2026-12-08T10:15:00+01:00", "scenario_id": "P7A", "step": 10, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-08T10:30:00+01:00", "scenario_id": "P7A", "step": 11, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-08T10:40:00+00:00", "scenario_id": "U-06", "step": 7, "channel": "login", "type": "login_success", "detail": "Second login from Berlin on the same known laptop"}
+{"t": "2026-12-08T11:00:00+01:00", "scenario_id": "P2B", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from new device (Samsung Galaxy S24, fp-77ab), Lagos, NG"}
+{"t": "2026-12-08T11:08:00+01:00", "scenario_id": "P2B", "step": 2, "channel": "login", "type": "login_success", "detail": "Login from new device fp-77ab, Lagos, NG"}
+{"t": "2026-12-08T11:10:00+01:00", "scenario_id": "P7A", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner reports being locked out"}
+{"t": "2026-12-08T11:12:00+01:00", "scenario_id": "P2B", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested minutes after login"}
+{"t": "2026-12-08T11:16:00+01:00", "scenario_id": "P2B", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-08T11:20:00+00:00", "scenario_id": "U-06", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $720 - restock, usual address"}
+{"t": "2026-12-08T11:25:00+01:00", "scenario_id": "P2B", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-77ab enrolled"}
+{"t": "2026-12-08T11:32:00+01:00", "scenario_id": "P2B", "step": 6, "channel": "login", "type": "two_fa_failed", "detail": "2FA push declined"}
+{"t": "2026-12-08T11:45:00+01:00", "scenario_id": "P2B", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Test order $2.99"}
+{"t": "2026-12-08T12:02:00+01:00", "scenario_id": "P2B", "step": 8, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to Lagos"}
+{"t": "2026-12-08T12:10:00+00:00", "scenario_id": "U-06", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $18 - adapters"}
+{"t": "2026-12-08T12:30:00+01:00", "scenario_id": "P2B", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,240"}
+{"t": "2026-12-08T12:55:00+01:00", "scenario_id": "P2B", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-08T13:25:00+01:00", "scenario_id": "P2B", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $760"}
+{"t": "2026-12-08T14:20:00+01:00", "scenario_id": "P2B", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner: locked out"}
+{"t": "2026-12-09T09:00:00+00:00", "scenario_id": "P8A", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login with an old password from a new device (fp-e5d0) - account dormant for 11 months"}
+{"t": "2026-12-09T09:15:00+00:00", "scenario_id": "P8A", "step": 2, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested after 11 months of inactivity"}
+{"t": "2026-12-09T09:20:00+00:00", "scenario_id": "P8A", "step": 3, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-09T09:30:00+00:00", "scenario_id": "P8A", "step": 4, "channel": "login", "type": "login_success", "detail": "Login from new device fp-e5d0, Bucharest, RO - new country"}
+{"t": "2026-12-09T09:45:00+00:00", "scenario_id": "P8A", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-e5d0 enrolled"}
+{"t": "2026-12-09T09:55:00+00:00", "scenario_id": "P8A", "step": 6, "channel": "login", "type": "two_fa_failed", "detail": "2FA push declined"}
+{"t": "2026-12-09T10:00:00+02:00", "scenario_id": "U-07", "step": 1, "channel": "support", "type": "support_contact", "detail": "Owner asks to update the account phone number - passes full identity verification (5 of 5 checks)"}
+{"t": "2026-12-09T10:10:00+00:00", "scenario_id": "P8A", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,900 - rare first editions, expedited shipping"}
+{"t": "2026-12-09T10:15:00+02:00", "scenario_id": "U-07", "step": 2, "channel": "support", "type": "support_note", "detail": "Support note: identity fully verified (5/5); number change approved"}
+{"t": "2026-12-09T10:25:00+02:00", "scenario_id": "U-07", "step": 3, "channel": "login", "type": "phone_changed", "detail": "Account phone number changed to the owner's new number"}
+{"t": "2026-12-09T10:30:00+00:00", "scenario_id": "P8A", "step": 8, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-09T10:35:00+02:00", "scenario_id": "U-07", "step": 4, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed with the new number"}
+{"t": "2026-12-09T10:45:00+02:00", "scenario_id": "U-07", "step": 5, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-09T10:50:00+02:00", "scenario_id": "U-07", "step": 6, "channel": "device", "type": "device_known", "detail": "Known device"}
+{"t": "2026-12-09T11:00:00+00:00", "scenario_id": "P8A", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,400"}
+{"t": "2026-12-09T11:30:00+02:00", "scenario_id": "U-07", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Order $48 - usual item"}
+{"t": "2026-12-09T11:40:00+00:00", "scenario_id": "P8A", "step": 10, "channel": "support", "type": "support_contact", "detail": "Real owner: 'I have not used this account in a year'"}
+{"t": "2026-12-09T12:30:00+02:00", "scenario_id": "U-07", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,180 - usual restock"}
+{"t": "2026-12-09T13:20:00+02:00", "scenario_id": "U-07", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $55 - fabric"}
+{"t": "2026-12-10T08:00:00+00:00", "scenario_id": "D-01", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from Tokyo, JP (hotel wifi) on the owner's known laptop (MacBook Pro, fp-2a1c) - device seen 40+ times before"}
+{"t": "2026-12-10T08:05:00+00:00", "scenario_id": "D-01", "step": 2, "channel": "device", "type": "device_known", "detail": "Known device (fp-2a1c) from a new IP in Tokyo"}
+{"t": "2026-12-10T08:30:00+00:00", "scenario_id": "D-01", "step": 3, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,950 - client gifts, expedited shipping to the usual home address in Edinburgh"}
+{"t": "2026-12-10T08:45:00+00:00", "scenario_id": "D-01", "step": 4, "channel": "support", "type": "support_contact", "detail": "Owner messages support: 'I am travelling in Japan; please keep my usual shipping address'"}
+{"t": "2026-12-10T09:00:00+00:00", "scenario_id": "D-01", "step": 5, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed via authenticator app"}
+{"t": "2026-12-10T09:00:00+01:00", "scenario_id": "U-08", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from a new device (spouse's laptop, fp-6f7a) on the same home IP in Vienna"}
+{"t": "2026-12-10T09:10:00+01:00", "scenario_id": "U-08", "step": 2, "channel": "device", "type": "device_new", "detail": "New device enrolled: spouse's laptop (fp-6f7a), same home network"}
+{"t": "2026-12-10T09:30:00+00:00", "scenario_id": "D-01", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Order $12.50 - packing supplies"}
+{"t": "2026-12-10T09:30:00+01:00", "scenario_id": "U-08", "step": 3, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,320 - usual restock, usual address"}
+{"t": "2026-12-10T10:00:00+01:00", "scenario_id": "U-08", "step": 4, "channel": "support", "type": "support_contact", "detail": "Spouse asks about an order status from the household account"}
+{"t": "2026-12-10T10:15:00+01:00", "scenario_id": "U-08", "step": 5, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed (shared authenticator)"}
+{"t": "2026-12-10T10:30:00+00:00", "scenario_id": "D-01", "step": 7, "channel": "login", "type": "login_success", "detail": "Second login from Tokyo on the same known laptop"}
+{"t": "2026-12-10T10:50:00+01:00", "scenario_id": "U-08", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Order $33 - household item"}
+{"t": "2026-12-10T11:00:00+00:00", "scenario_id": "D-01", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $860 - restock, usual Edinburgh address"}
+{"t": "2026-12-10T11:40:00+01:00", "scenario_id": "U-08", "step": 7, "channel": "login", "type": "login_success", "detail": "Login from the owner's usual iMac"}
+{"t": "2026-12-10T12:00:00+00:00", "scenario_id": "D-01", "step": 9, "channel": "support", "type": "support_note", "detail": "Support note: travel confirmed - account notes show a Japan trip 10-16 Dec"}
+{"t": "2026-12-10T12:00:00+02:00", "scenario_id": "P4B", "step": 1, "channel": "support", "type": "support_contact", "detail": "Caller reports a stolen phone, asks to change the account phone number to +1-415-555-0142"}
+{"t": "2026-12-10T12:22:00+02:00", "scenario_id": "P4B", "step": 2, "channel": "support", "type": "support_note", "detail": "Support note: identity check incomplete (2 of 4 checks passed); change approved on escalation"}
+{"t": "2026-12-10T12:30:00+01:00", "scenario_id": "U-08", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $690 - restock, usual address"}
+{"t": "2026-12-10T12:38:00+02:00", "scenario_id": "P4B", "step": 3, "channel": "login", "type": "phone_changed", "detail": "Phone number changed to +1-415-555-0142"}
+{"t": "2026-12-10T12:43:00+02:00", "scenario_id": "P4B", "step": 4, "channel": "login", "type": "password_reset_request", "detail": "Password reset via SMS to the new number"}
+{"t": "2026-12-10T12:48:00+02:00", "scenario_id": "P4B", "step": 5, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-10T12:58:00+02:00", "scenario_id": "P4B", "step": 6, "channel": "login", "type": "login_success", "detail": "Login from a new device (fp-88c1)"}
+{"t": "2026-12-10T13:00:00+00:00", "scenario_id": "D-01", "step": 10, "channel": "login", "type": "login_success", "detail": "Login from Tokyo on the known laptop (check-in before checkout)"}
+{"t": "2026-12-10T13:12:00+02:00", "scenario_id": "P4B", "step": 7, "channel": "device", "type": "device_new", "detail": "Device fp-88c1 enrolled"}
+{"t": "2026-12-10T13:20:00+01:00", "scenario_id": "U-08", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $41 - lightbulbs"}
+{"t": "2026-12-10T13:32:00+02:00", "scenario_id": "P4B", "step": 8, "channel": "transaction", "type": "transaction_small", "detail": "Test order $3.49"}
+{"t": "2026-12-10T13:58:00+02:00", "scenario_id": "P4B", "step": 9, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-10T14:00:00+02:00", "scenario_id": "P3B", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from a new device (MacBook, Safari, fp-41de), Riga"}
+{"t": "2026-12-10T14:12:00+02:00", "scenario_id": "P3B", "step": 2, "channel": "device", "type": "device_new", "detail": "Device fp-41de enrolled"}
+{"t": "2026-12-10T14:28:00+02:00", "scenario_id": "P3B", "step": 3, "channel": "transaction", "type": "transaction_small", "detail": "Test order $1.49 - digital gift card"}
+{"t": "2026-12-10T14:28:00+02:00", "scenario_id": "P4B", "step": 10, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,050"}
+{"t": "2026-12-10T14:43:00+02:00", "scenario_id": "P4B", "step": 11, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-10T14:45:00+02:00", "scenario_id": "P3B", "step": 4, "channel": "transaction", "type": "transaction_small", "detail": "Test order $7.99 - second micro-order within the hour"}
+{"t": "2026-12-10T14:58:00+02:00", "scenario_id": "P4B", "step": 12, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-10T15:00:00+02:00", "scenario_id": "P3B", "step": 5, "channel": "login", "type": "email_changed", "detail": "Notification email changed"}
+{"t": "2026-12-10T15:18:00+02:00", "scenario_id": "P3B", "step": 6, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-10T15:45:00+02:00", "scenario_id": "P3B", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,750"}
+{"t": "2026-12-10T15:55:00+02:00", "scenario_id": "P4B", "step": 13, "channel": "support", "type": "support_contact", "detail": "Real owner: phone dead since yesterday, cannot log in"}
+{"t": "2026-12-10T16:00:00+02:00", "scenario_id": "P3B", "step": 8, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-10T16:10:00+02:00", "scenario_id": "P3B", "step": 9, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-10T16:40:00+02:00", "scenario_id": "P3B", "step": 10, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,180"}
+{"t": "2026-12-10T17:25:00+02:00", "scenario_id": "P3B", "step": 11, "channel": "support", "type": "support_contact", "detail": "Real owner reports unknown orders"}
+{"t": "2026-12-10T17:45:00+02:00", "scenario_id": "P3B", "step": 12, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session - the owner can no longer log in"}
+{"t": "2026-12-11T09:00:00-08:00", "scenario_id": "D-02", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login (wrong password) from the usual device, usual location"}
+{"t": "2026-12-11T09:10:00-08:00", "scenario_id": "D-02", "step": 2, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the usual device and location"}
+{"t": "2026-12-11T09:15:00-08:00", "scenario_id": "D-02", "step": 3, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed via authenticator app"}
+{"t": "2026-12-11T09:20:00-08:00", "scenario_id": "D-02", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed from the usual device"}
+{"t": "2026-12-11T09:30:00-08:00", "scenario_id": "D-02", "step": 5, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location"}
+{"t": "2026-12-11T09:35:00-08:00", "scenario_id": "D-02", "step": 6, "channel": "device", "type": "device_known", "detail": "Known device"}
+{"t": "2026-12-11T10:00:00-03:00", "scenario_id": "P7B", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 103.152.118.60, unknown device"}
+{"t": "2026-12-11T10:00:00-08:00", "scenario_id": "D-02", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Order $45 - usual restock item"}
+{"t": "2026-12-11T10:12:00-03:00", "scenario_id": "P7B", "step": 2, "channel": "login", "type": "login_success", "detail": "Login from IP 103.152.118.60 on a new device (fp-77c2)"}
+{"t": "2026-12-11T10:20:00-03:00", "scenario_id": "P7B", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-11T10:25:00-03:00", "scenario_id": "P7B", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-11T10:40:00-03:00", "scenario_id": "P7B", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-77c2 enrolled"}
+{"t": "2026-12-11T11:00:00-03:00", "scenario_id": "P7B", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Test order $2.99"}
+{"t": "2026-12-11T11:00:00-08:00", "scenario_id": "D-02", "step": 8, "channel": "transaction", "type": "transaction_small", "detail": "Order $120 - usual supplier item, usual address"}
+{"t": "2026-12-11T11:25:00-03:00", "scenario_id": "P7B", "step": 7, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-11T11:50:00-03:00", "scenario_id": "P7B", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,980"}
+{"t": "2026-12-11T12:00:00-08:00", "scenario_id": "D-02", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Order $88 - usual item"}
+{"t": "2026-12-11T12:05:00-03:00", "scenario_id": "P7B", "step": 9, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-11T12:20:00-03:00", "scenario_id": "P7B", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-11T12:50:00-03:00", "scenario_id": "P7B", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $870"}
+{"t": "2026-12-11T13:30:00-03:00", "scenario_id": "P7B", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner reports lockout"}
+{"t": "2026-12-12T09:00:00-05:00", "scenario_id": "P5B", "step": 1, "channel": "login", "type": "login_success", "detail": "Login with a valid session token from a new device (Linux, Firefox, fp-c308), Madrid, ES"}
+{"t": "2026-12-12T09:10:00-05:00", "scenario_id": "P5B", "step": 2, "channel": "device", "type": "device_new", "detail": "Device fp-c308 enrolled"}
+{"t": "2026-12-12T09:25:00-05:00", "scenario_id": "P5B", "step": 3, "channel": "login", "type": "email_changed", "detail": "Notification email changed"}
+{"t": "2026-12-12T09:40:00-05:00", "scenario_id": "P5B", "step": 4, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to Madrid"}
+{"t": "2026-12-12T10:00:00+11:00", "scenario_id": "D-03", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from the usual device, usual location (Sydney)"}
+{"t": "2026-12-12T10:00:00-05:00", "scenario_id": "P5B", "step": 5, "channel": "transaction", "type": "transaction_small", "detail": "Test order $4.99"}
+{"t": "2026-12-12T10:05:00+11:00", "scenario_id": "D-03", "step": 2, "channel": "device", "type": "device_known", "detail": "Known device"}
+{"t": "2026-12-12T10:30:00+11:00", "scenario_id": "D-03", "step": 3, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,750 - seasonal stock-up, same as last December"}
+{"t": "2026-12-12T10:30:00-05:00", "scenario_id": "P5B", "step": 6, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,150"}
+{"t": "2026-12-12T10:45:00+11:00", "scenario_id": "D-03", "step": 4, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to a gift address (owner's sister in Melbourne); owner notes it in the order comment"}
+{"t": "2026-12-12T10:45:00-05:00", "scenario_id": "P5B", "step": 7, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-12T11:00:00+01:00", "scenario_id": "P6B", "step": 1, "channel": "support", "type": "support_contact", "detail": "Caller asks about the email-change process - 'just checking what I need'"}
+{"t": "2026-12-12T11:00:00+11:00", "scenario_id": "D-03", "step": 5, "channel": "support", "type": "support_contact", "detail": "Owner contacts support to confirm the gift address and delivery date"}
+{"t": "2026-12-12T11:00:00-05:00", "scenario_id": "P5B", "step": 8, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-12T11:15:00+11:00", "scenario_id": "D-03", "step": 6, "channel": "login", "type": "two_fa_passed", "detail": "2FA passed via authenticator app"}
+{"t": "2026-12-12T11:40:00+11:00", "scenario_id": "D-03", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Order $35 - accessories"}
+{"t": "2026-12-12T11:40:00-05:00", "scenario_id": "P5B", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Second order $980"}
+{"t": "2026-12-12T12:15:00-05:00", "scenario_id": "P5B", "step": 10, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session - the owner can no longer log in"}
+{"t": "2026-12-12T12:30:00+11:00", "scenario_id": "D-03", "step": 8, "channel": "login", "type": "login_success", "detail": "Login from the usual device"}
+{"t": "2026-12-12T12:30:00-05:00", "scenario_id": "P5B", "step": 11, "channel": "support", "type": "support_contact", "detail": "Real owner reports unknown orders"}
+{"t": "2026-12-12T13:00:00+11:00", "scenario_id": "D-03", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Order $640 - restock, gift address"}
+{"t": "2026-12-12T13:30:00+01:00", "scenario_id": "P6B", "step": 2, "channel": "support", "type": "support_contact", "detail": "Same caller requests the email change to accounts.helpdesk.9@gmail.com"}
+{"t": "2026-12-12T13:50:00+01:00", "scenario_id": "P6B", "step": 3, "channel": "support", "type": "support_note", "detail": "Support note: verification incomplete (3 of 5); change approved on a backup security question"}
+{"t": "2026-12-12T14:00:00+01:00", "scenario_id": "P6B", "step": 4, "channel": "login", "type": "email_changed", "detail": "Account email changed to accounts.helpdesk.9@gmail.com"}
+{"t": "2026-12-12T14:00:00+11:00", "scenario_id": "D-03", "step": 10, "channel": "login", "type": "login_success", "detail": "Login from the usual device (evening check-in)"}
+{"t": "2026-12-12T14:10:00+01:00", "scenario_id": "P6B", "step": 5, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested to the new email"}
+{"t": "2026-12-12T14:15:00+01:00", "scenario_id": "P6B", "step": 6, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-12T14:30:00+01:00", "scenario_id": "P6B", "step": 7, "channel": "login", "type": "login_success", "detail": "Login from a new device (fp-6a14) - same device fingerprint as a previous incident"}
+{"t": "2026-12-12T14:50:00+01:00", "scenario_id": "P6B", "step": 8, "channel": "device", "type": "device_new", "detail": "Device fp-6a14 enrolled"}
+{"t": "2026-12-12T15:30:00+01:00", "scenario_id": "P6B", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Test order $2.49"}
+{"t": "2026-12-12T16:00:00+01:00", "scenario_id": "P6B", "step": 10, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-12T16:30:00+01:00", "scenario_id": "P6B", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,980"}
+{"t": "2026-12-12T16:45:00+01:00", "scenario_id": "P6B", "step": 12, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-12T17:10:00+01:00", "scenario_id": "P6B", "step": 13, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-15T10:00:00+05:00", "scenario_id": "P8B", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from a new device (fp-e5d0); account dormant for 9 months"}
+{"t": "2026-12-15T10:15:00+05:00", "scenario_id": "P8B", "step": 2, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested after 9 months of inactivity"}
+{"t": "2026-12-15T10:20:00+05:00", "scenario_id": "P8B", "step": 3, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-15T10:30:00+05:00", "scenario_id": "P8B", "step": 4, "channel": "login", "type": "login_success", "detail": "Login from new device fp-e5d0, new country"}
+{"t": "2026-12-15T10:45:00+05:00", "scenario_id": "P8B", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-e5d0 enrolled"}
+{"t": "2026-12-15T10:55:00+05:00", "scenario_id": "P8B", "step": 6, "channel": "login", "type": "two_fa_failed", "detail": "2FA push declined"}
+{"t": "2026-12-15T11:10:00+05:00", "scenario_id": "P8B", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,400"}
+{"t": "2026-12-15T11:40:00+05:00", "scenario_id": "P8B", "step": 8, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-15T12:10:00+05:00", "scenario_id": "P8B", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,150"}
+{"t": "2026-12-15T12:50:00+05:00", "scenario_id": "P8B", "step": 10, "channel": "support", "type": "support_contact", "detail": "Real owner: 'I have not used this account in months'"}
+{"t": "2026-12-16T09:00:00+13:00", "scenario_id": "U-09", "step": 1, "channel": "login", "type": "login_success", "detail": "Login with a valid session token from a new device (fp-7d2e), Auckland - owner is based in Wellington; no password was entered (session cookie reuse)"}
+{"t": "2026-12-16T09:10:00+13:00", "scenario_id": "U-09", "step": 2, "channel": "device", "type": "device_new", "detail": "Device fp-7d2e enrolled"}
+{"t": "2026-12-16T09:25:00+13:00", "scenario_id": "U-09", "step": 3, "channel": "login", "type": "email_changed", "detail": "Notification email changed to orders@orderloop-support.net"}
+{"t": "2026-12-16T09:45:00+13:00", "scenario_id": "U-09", "step": 4, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $10"}
+{"t": "2026-12-16T10:05:00+13:00", "scenario_id": "U-09", "step": 5, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $15"}
+{"t": "2026-12-16T10:25:00+13:00", "scenario_id": "U-09", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $25 - third micro gift-card order in under an hour"}
+{"t": "2026-12-16T10:45:00+13:00", "scenario_id": "U-09", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $20"}
+{"t": "2026-12-16T11:05:00+13:00", "scenario_id": "U-09", "step": 8, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $30 - cumulative drain now $100"}
+{"t": "2026-12-16T11:30:00+13:00", "scenario_id": "U-09", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $40"}
+{"t": "2026-12-16T11:55:00+13:00", "scenario_id": "U-09", "step": 10, "channel": "transaction", "type": "transaction_small", "detail": "Digital gift card $50"}
+{"t": "2026-12-16T12:40:00+13:00", "scenario_id": "U-09", "step": 11, "channel": "support", "type": "support_contact", "detail": "Real owner: 'I stopped receiving order emails'"}
+{"t": "2026-12-19T09:30:00+01:00", "scenario_id": "P2C", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from new device (Samsung Galaxy S24, fp-77ab), Amsterdam, NL"}
+{"t": "2026-12-19T09:39:00+01:00", "scenario_id": "P2C", "step": 2, "channel": "login", "type": "login_success", "detail": "Login from new device fp-77ab, Amsterdam, NL"}
+{"t": "2026-12-19T09:43:00+01:00", "scenario_id": "P2C", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested minutes after login"}
+{"t": "2026-12-19T09:47:00+01:00", "scenario_id": "P2C", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-19T09:56:00+01:00", "scenario_id": "P2C", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-77ab enrolled"}
+{"t": "2026-12-19T10:00:00+01:00", "scenario_id": "P4C", "step": 1, "channel": "support", "type": "support_contact", "detail": "Caller reports a stolen phone, asks to change the account phone number to +44-20-7946-0118"}
+{"t": "2026-12-19T10:04:00+01:00", "scenario_id": "P2C", "step": 6, "channel": "login", "type": "two_fa_failed", "detail": "2FA push declined"}
+{"t": "2026-12-19T10:18:00+01:00", "scenario_id": "P2C", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Test order $4.99"}
+{"t": "2026-12-19T10:24:00+01:00", "scenario_id": "P4C", "step": 2, "channel": "support", "type": "support_note", "detail": "Support note: identity check incomplete (2 of 4); change approved on escalation"}
+{"t": "2026-12-19T10:36:00+01:00", "scenario_id": "P2C", "step": 8, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to an Amsterdam freight forwarder"}
+{"t": "2026-12-19T10:40:00+01:00", "scenario_id": "P4C", "step": 3, "channel": "login", "type": "phone_changed", "detail": "Phone number changed to +44-20-7946-0118"}
+{"t": "2026-12-19T10:45:00+01:00", "scenario_id": "P4C", "step": 4, "channel": "login", "type": "password_reset_request", "detail": "Password reset via SMS to the new number"}
+{"t": "2026-12-19T10:50:00+01:00", "scenario_id": "P4C", "step": 5, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-19T11:00:00+01:00", "scenario_id": "P4C", "step": 6, "channel": "login", "type": "login_success", "detail": "Login from a new device (fp-88c1)"}
+{"t": "2026-12-19T11:02:00+01:00", "scenario_id": "P2C", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,650"}
+{"t": "2026-12-19T11:14:00+01:00", "scenario_id": "P4C", "step": 7, "channel": "device", "type": "device_new", "detail": "Device fp-88c1 enrolled"}
+{"t": "2026-12-19T11:28:00+01:00", "scenario_id": "P2C", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-19T11:34:00+01:00", "scenario_id": "P4C", "step": 8, "channel": "transaction", "type": "transaction_small", "detail": "Test order $1.99"}
+{"t": "2026-12-19T11:58:00+01:00", "scenario_id": "P2C", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $880"}
+{"t": "2026-12-19T12:00:00+01:00", "scenario_id": "P4C", "step": 9, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-19T12:30:00+01:00", "scenario_id": "P4C", "step": 10, "channel": "transaction", "type": "transaction_large", "detail": "Order $1,940"}
+{"t": "2026-12-19T12:45:00+01:00", "scenario_id": "P4C", "step": 11, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-19T12:55:00+01:00", "scenario_id": "P2C", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner: locked out"}
+{"t": "2026-12-19T13:00:00+01:00", "scenario_id": "P4C", "step": 12, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-19T13:58:00+01:00", "scenario_id": "P4C", "step": 13, "channel": "support", "type": "support_contact", "detail": "Real owner: phone stopped working, cannot log in"}
+{"t": "2026-12-20T15:00:00+01:00", "scenario_id": "P1C", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 45.155.204.8 (Amsterdam, NL), unknown device"}
+{"t": "2026-12-20T15:11:00+01:00", "scenario_id": "P1C", "step": 2, "channel": "login", "type": "login_success", "detail": "Successful login from IP 45.155.204.8 on new device Windows 11 / Chrome 131 (fp-9f2c)"}
+{"t": "2026-12-20T15:15:00+01:00", "scenario_id": "P1C", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-20T15:19:00+01:00", "scenario_id": "P1C", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session"}
+{"t": "2026-12-20T15:23:00+01:00", "scenario_id": "P1C", "step": 5, "channel": "login", "type": "email_changed", "detail": "Notification email changed to billing.alerts.221@proton.me"}
+{"t": "2026-12-20T15:50:00+01:00", "scenario_id": "P1C", "step": 6, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to a freight forwarder in Amsterdam, NL"}
+{"t": "2026-12-20T16:20:00+01:00", "scenario_id": "P1C", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,150 - high-value goods, expedited shipping"}
+{"t": "2026-12-20T16:35:00+01:00", "scenario_id": "P1C", "step": 8, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-20T16:45:00+01:00", "scenario_id": "P1C", "step": 9, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-20T16:55:00+01:00", "scenario_id": "P1C", "step": 10, "channel": "transaction", "type": "transaction_small", "detail": "Test order $3.99 placed after the large order (probing a second card)"}
+{"t": "2026-12-20T17:10:00+01:00", "scenario_id": "P1C", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,320"}
+{"t": "2026-12-20T17:50:00+01:00", "scenario_id": "P1C", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner contacts support: locked out, password no longer works"}
+{"t": "2026-12-21T08:00:00-05:00", "scenario_id": "P8C", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from a new device (fp-3b9a) - new device fingerprint and new IP range; account dormant for 8 months"}
+{"t": "2026-12-21T08:15:00-05:00", "scenario_id": "P8C", "step": 2, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested after 8 months of inactivity"}
+{"t": "2026-12-21T08:20:00-05:00", "scenario_id": "P8C", "step": 3, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-21T08:30:00-05:00", "scenario_id": "P8C", "step": 4, "channel": "login", "type": "login_success", "detail": "Login from new device fp-3b9a, new country"}
+{"t": "2026-12-21T08:45:00-05:00", "scenario_id": "P8C", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-3b9a enrolled"}
+{"t": "2026-12-21T08:55:00-05:00", "scenario_id": "P8C", "step": 6, "channel": "login", "type": "two_fa_failed", "detail": "2FA push declined"}
+{"t": "2026-12-21T09:00:00+00:00", "scenario_id": "P3C", "step": 1, "channel": "login", "type": "login_success", "detail": "Login from a new device (MacBook, Safari, fp-41de), Lisbon"}
+{"t": "2026-12-21T09:00:00+01:00", "scenario_id": "P6C", "step": 1, "channel": "support", "type": "support_contact", "detail": "Caller asks about the email-change process"}
+{"t": "2026-12-21T09:10:00-05:00", "scenario_id": "P8C", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,650"}
+{"t": "2026-12-21T09:12:00+00:00", "scenario_id": "P3C", "step": 2, "channel": "device", "type": "device_new", "detail": "Device fp-41de enrolled"}
+{"t": "2026-12-21T09:30:00+00:00", "scenario_id": "P3C", "step": 3, "channel": "transaction", "type": "transaction_small", "detail": "Test order $12.99"}
+{"t": "2026-12-21T09:40:00-05:00", "scenario_id": "P8C", "step": 8, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-21T09:48:00+00:00", "scenario_id": "P3C", "step": 4, "channel": "transaction", "type": "transaction_small", "detail": "Test order $19.99 - second test within the hour"}
+{"t": "2026-12-21T10:02:00+00:00", "scenario_id": "P3C", "step": 5, "channel": "login", "type": "email_changed", "detail": "Notification email changed"}
+{"t": "2026-12-21T10:10:00-05:00", "scenario_id": "P8C", "step": 9, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,080"}
+{"t": "2026-12-21T10:20:00+00:00", "scenario_id": "P3C", "step": 6, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-21T10:48:00+00:00", "scenario_id": "P3C", "step": 7, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,980"}
+{"t": "2026-12-21T10:50:00-05:00", "scenario_id": "P8C", "step": 10, "channel": "support", "type": "support_contact", "detail": "Real owner: 'I have not used this account in months'"}
+{"t": "2026-12-21T11:02:00+00:00", "scenario_id": "P3C", "step": 8, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-21T11:12:00+00:00", "scenario_id": "P3C", "step": 9, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-21T11:30:00+01:00", "scenario_id": "P6C", "step": 2, "channel": "support", "type": "support_contact", "detail": "Same caller requests the email change to support.desk.44@outlook.com"}
+{"t": "2026-12-21T11:42:00+00:00", "scenario_id": "P3C", "step": 10, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,050"}
+{"t": "2026-12-21T11:50:00+01:00", "scenario_id": "P6C", "step": 3, "channel": "support", "type": "support_note", "detail": "Support note: verification incomplete (3 of 5); change approved on a backup security question"}
+{"t": "2026-12-21T12:00:00+01:00", "scenario_id": "P6C", "step": 4, "channel": "login", "type": "email_changed", "detail": "Account email changed to support.desk.44@outlook.com"}
+{"t": "2026-12-21T12:10:00+01:00", "scenario_id": "P6C", "step": 5, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested to the new email"}
+{"t": "2026-12-21T12:15:00+01:00", "scenario_id": "P6C", "step": 6, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-21T12:28:00+00:00", "scenario_id": "P3C", "step": 11, "channel": "support", "type": "support_contact", "detail": "Real owner reports unknown orders"}
+{"t": "2026-12-21T12:30:00+01:00", "scenario_id": "P6C", "step": 7, "channel": "login", "type": "login_success", "detail": "Login from a new device (fp-6a14) - same device fingerprint as a previous incident"}
+{"t": "2026-12-21T12:48:00+00:00", "scenario_id": "P3C", "step": 12, "channel": "login", "type": "password_changed", "detail": "Password changed from the new session - the owner can no longer log in"}
+{"t": "2026-12-21T12:50:00+01:00", "scenario_id": "P6C", "step": 8, "channel": "device", "type": "device_new", "detail": "Device fp-6a14 enrolled"}
+{"t": "2026-12-21T13:30:00+01:00", "scenario_id": "P6C", "step": 9, "channel": "transaction", "type": "transaction_small", "detail": "Test order $4.49"}
+{"t": "2026-12-21T14:00:00+01:00", "scenario_id": "P6C", "step": 10, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-21T14:30:00+01:00", "scenario_id": "P6C", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,050"}
+{"t": "2026-12-21T14:45:00+01:00", "scenario_id": "P6C", "step": 12, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-21T15:10:00+01:00", "scenario_id": "P6C", "step": 13, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-22T09:00:00+08:00", "scenario_id": "P7C", "step": 1, "channel": "login", "type": "login_failed", "detail": "Failed login from IP 45.112.90.12, unknown device"}
+{"t": "2026-12-22T09:12:00+08:00", "scenario_id": "P7C", "step": 2, "channel": "login", "type": "login_success", "detail": "Login from IP 45.112.90.12 on a new device (fp-77c2)"}
+{"t": "2026-12-22T09:20:00+08:00", "scenario_id": "P7C", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-22T09:25:00+08:00", "scenario_id": "P7C", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-22T09:40:00+08:00", "scenario_id": "P7C", "step": 5, "channel": "device", "type": "device_new", "detail": "Device fp-77c2 enrolled"}
+{"t": "2026-12-22T10:00:00+08:00", "scenario_id": "P7C", "step": 6, "channel": "transaction", "type": "transaction_small", "detail": "Test order $1.99"}
+{"t": "2026-12-22T10:25:00+08:00", "scenario_id": "P7C", "step": 7, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed"}
+{"t": "2026-12-22T10:50:00+08:00", "scenario_id": "P7C", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,120"}
+{"t": "2026-12-22T11:05:00+08:00", "scenario_id": "P7C", "step": 9, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-22T11:20:00+08:00", "scenario_id": "P7C", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-22T11:50:00+08:00", "scenario_id": "P7C", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $990"}
+{"t": "2026-12-22T12:30:00+08:00", "scenario_id": "P7C", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner reports lockout"}
+{"t": "2026-12-22T13:00:00+09:00", "scenario_id": "P5C", "step": 1, "channel": "login", "type": "login_success", "detail": "Login with a valid session token from a new device (Linux, Firefox, fp-c308), Singapore"}
+{"t": "2026-12-22T13:10:00+09:00", "scenario_id": "P5C", "step": 2, "channel": "device", "type": "device_new", "detail": "Device fp-c308 enrolled"}
+{"t": "2026-12-22T13:25:00+09:00", "scenario_id": "P5C", "step": 3, "channel": "login", "type": "password_reset_request", "detail": "Password reset requested from the new session"}
+{"t": "2026-12-22T13:30:00+09:00", "scenario_id": "P5C", "step": 4, "channel": "login", "type": "password_changed", "detail": "Password changed"}
+{"t": "2026-12-22T13:45:00+09:00", "scenario_id": "P5C", "step": 5, "channel": "login", "type": "email_changed", "detail": "Notification email changed"}
+{"t": "2026-12-22T14:00:00+09:00", "scenario_id": "P5C", "step": 6, "channel": "transaction", "type": "shipping_address_changed", "detail": "Shipping address changed to Singapore"}
+{"t": "2026-12-22T14:20:00+09:00", "scenario_id": "P5C", "step": 7, "channel": "transaction", "type": "transaction_small", "detail": "Test order $6.49"}
+{"t": "2026-12-22T14:50:00+09:00", "scenario_id": "P5C", "step": 8, "channel": "transaction", "type": "transaction_large", "detail": "Order $2,400"}
+{"t": "2026-12-22T15:05:00+09:00", "scenario_id": "P5C", "step": 9, "channel": "login", "type": "two_fa_failed", "detail": "Step-up challenge on the payout change failed - 2FA not passed"}
+{"t": "2026-12-22T15:20:00+09:00", "scenario_id": "P5C", "step": 10, "channel": "transaction", "type": "payout_bank_changed", "detail": "Payout bank account changed"}
+{"t": "2026-12-22T15:50:00+09:00", "scenario_id": "P5C", "step": 11, "channel": "transaction", "type": "transaction_large", "detail": "Second order $1,100"}
+{"t": "2026-12-22T16:25:00+09:00", "scenario_id": "P5C", "step": 12, "channel": "support", "type": "support_contact", "detail": "Real owner reports unknown orders and a changed password"}

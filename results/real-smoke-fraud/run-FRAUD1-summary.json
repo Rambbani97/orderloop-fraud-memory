@@ -1,0 +1,188 @@
+{
+  "first-time": {
+    "n": 1,
+    "n_passed_quality": 1,
+    "m1_seconds": {
+      "mean": 24.02,
+      "median": 24.02,
+      "min": 24.02,
+      "max": 24.02
+    },
+    "m4_total_tokens": {
+      "mean": 4256,
+      "median": 4256,
+      "min": 4256,
+      "max": 4256
+    },
+    "m5_steps": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "m8_quality_auto": {
+      "mean": 85.0,
+      "median": 85.0,
+      "min": 85.0,
+      "max": 85.0
+    },
+    "m10_cost_usd": 0.0,
+    "agent_tokens_mean": {
+      "triage": {
+        "input_mean": 937.0,
+        "output_mean": 604.0
+      },
+      "investigator": {
+        "input_mean": 1039.0,
+        "output_mean": 231.0
+      },
+      "verifier": {
+        "input_mean": 1221.0,
+        "output_mean": 224.0
+      }
+    },
+    "meko_searches_total": 3,
+    "verifier_confirmed_rate": 1.0,
+    "hit_rate": null,
+    "abstention_rate": null,
+    "escalation_rate": 0.0,
+    "verified_rate": 1.0,
+    "protocol_violations": 0,
+    "tps_passed": 4256.0,
+    "caught_rate": 1.0,
+    "false_positive_rate": null,
+    "friction_rate": null,
+    "steps_early": {
+      "mean": 3.0,
+      "median": 3.0,
+      "min": 3.0,
+      "max": 3.0
+    },
+    "pattern_accuracy": 0.0,
+    "repeat_hit_rate": null
+  },
+  "repeat": {
+    "n": 1,
+    "n_passed_quality": 1,
+    "m1_seconds": {
+      "mean": 23.01,
+      "median": 23.01,
+      "min": 23.01,
+      "max": 23.01
+    },
+    "m4_total_tokens": {
+      "mean": 4333,
+      "median": 4333,
+      "min": 4333,
+      "max": 4333
+    },
+    "m5_steps": {
+      "mean": 14.0,
+      "median": 14.0,
+      "min": 14.0,
+      "max": 14.0
+    },
+    "m8_quality_auto": {
+      "mean": 90.0,
+      "median": 90.0,
+      "min": 90.0,
+      "max": 90.0
+    },
+    "m10_cost_usd": 0.0,
+    "agent_tokens_mean": {
+      "triage": {
+        "input_mean": 853.0,
+        "output_mean": 501.0
+      },
+      "investigator": {
+        "input_mean": 1294.0,
+        "output_mean": 205.0
+      },
+      "verifier": {
+        "input_mean": 1215.0,
+        "output_mean": 265.0
+      }
+    },
+    "meko_searches_total": 3,
+    "verifier_confirmed_rate": 1.0,
+    "hit_rate": 0.0,
+    "abstention_rate": null,
+    "escalation_rate": 0.0,
+    "verified_rate": 1.0,
+    "protocol_violations": 0,
+    "tps_passed": 4333.0,
+    "caught_rate": 1.0,
+    "false_positive_rate": null,
+    "friction_rate": null,
+    "steps_early": {
+      "mean": 3.0,
+      "median": 3.0,
+      "min": 3.0,
+      "max": 3.0
+    },
+    "pattern_accuracy": 1.0,
+    "repeat_hit_rate": 0.0
+  },
+  "all": {
+    "n": 2,
+    "n_passed_quality": 2,
+    "m1_seconds": {
+      "mean": 23.52,
+      "median": 23.52,
+      "min": 23.01,
+      "max": 24.02
+    },
+    "m4_total_tokens": {
+      "mean": 4294.5,
+      "median": 4294.5,
+      "min": 4256,
+      "max": 4333
+    },
+    "m5_steps": {
+      "mean": 7.0,
+      "median": 7.0,
+      "min": 0.0,
+      "max": 14.0
+    },
+    "m8_quality_auto": {
+      "mean": 87.5,
+      "median": 87.5,
+      "min": 85.0,
+      "max": 90.0
+    },
+    "m10_cost_usd": 0.0,
+    "agent_tokens_mean": {
+      "triage": {
+        "input_mean": 895.0,
+        "output_mean": 552.5
+      },
+      "investigator": {
+        "input_mean": 1166.5,
+        "output_mean": 218.0
+      },
+      "verifier": {
+        "input_mean": 1218.0,
+        "output_mean": 244.5
+      }
+    },
+    "meko_searches_total": 6,
+    "verifier_confirmed_rate": 1.0,
+    "hit_rate": 0.0,
+    "abstention_rate": null,
+    "escalation_rate": 0.0,
+    "verified_rate": 1.0,
+    "protocol_violations": 0,
+    "tps_passed": 4294.5,
+    "caught_rate": 1.0,
+    "false_positive_rate": null,
+    "friction_rate": null,
+    "steps_early": {
+      "mean": 3.0,
+      "median": 3.0,
+      "min": 3.0,
+      "max": 3.0
+    },
+    "pattern_accuracy": 0.5,
+    "repeat_hit_rate": 0.0
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "items": [
+    {
+      "item_id": "hitl-f1e30ab7",
+      "ticket_id": "P1A",
+      "cluster": "P1",
+      "memory_text": "PATTERN [P1 — account takeover]\nAttacker identifiers: 185.220.101.4, 185.220.101.9, 185.220.102.17, fp-9f2c, billing.alerts.221@proton.me\nSignal sequence:\n- Failed login from IP 185.220.101.4 (Lagos, NG), unknown device, incorrect password\n- Failed login from IP 185.220.101.9 (Lagos, NG), unknown device, incorrect password\n- Failed login from IP 185.220.102.17 (Lagos, NG), unknown device, incorrect password\n- Successful login from IP 185.220.101.4 (Lagos, NG) on a new device - Windows 11, Chrome 131 (fp-9f2c); first login ever \n- Password reset requested from the new session\n- Password changed from the new session\n- Notification email changed to billing.alerts.221@proton.me\n- New device enrolled: Windows 11 / Chrome 131 (fp-9f2c)\n- Test order $1.99 - single digital gift card\n- Shipping address changed to a freight forwarder in Lagos, NG\n- Order $2,480 - high-value electronics, expedited shipping to the new address\n- Step-up challenge on the payout change failed - 2FA not passed\n- Payout bank account changed to a new Nigerian bank account\n- Second order $1,150 to the same new address\n- Real owner contacts support: 'I cannot log in and my email was changed'\nRecommended decision: block at step 4 (takeover would complete at step 7)\nCaught before takeover: True, steps early: 3\nSource scenario: P1A",
+      "metadata": {
+        "scenario_id": "P1A",
+        "pattern": "P1",
+        "cluster": "P1",
+        "memory_key": "P1A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-03f8fc7b",
+      "ticket_id": "P2A",
+      "cluster": "P2",
+      "memory_text": "PATTERN [P2 — account takeover]\nAttacker identifiers: fp-77ab\nSignal sequence:\n- Failed login from a new device (Samsung Galaxy S24, fp-77ab), Lagos, NG - incorrect password\n- Login from new device fp-77ab, Lagos, NG - the owner has never logged in from Nigeria\n- Password reset requested minutes after the first login from the new device\n- Password changed from the new session\n- Device Samsung Galaxy S24 (fp-77ab) enrolled as trusted\n- 2FA push declined\n- Test order $3.50\n- Shipping address changed to Lagos, NG\n- Order $1,890 - coffee equipment, expedited shipping\n- Payout bank account changed\n- Second order $940\n- Real owner contacts support: password no longer works\nRecommended decision: block at step 3 (takeover would complete at step 4)\nCaught before takeover: True, steps early: 1\nSource scenario: P2A",
+      "metadata": {
+        "scenario_id": "P2A",
+        "pattern": "P2",
+        "cluster": "P2",
+        "memory_key": "P2A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-47301882",
+      "ticket_id": "P3A",
+      "cluster": "P3",
+      "memory_text": "PATTERN [P3 — account takeover]\nAttacker identifiers: fp-41de\nSignal sequence:\n- Login from a new device (MacBook, Safari, fp-41de), Mumbai - owner normally logs in from Delhi on Windows\n- Device MacBook / Safari (fp-41de) enrolled\n- Test order $0.99 - digital gift card\n- Test order $4.50\n- Test order $9.99 - third micro-order in under an hour\n- Notification email changed to a new address\n- Shipping address changed to a new address in Mumbai\n- Order $3,100 - bulk textiles, expedited shipping\n- Step-up challenge on the payout change failed - 2FA not passed\n- Payout bank account changed\n- Second order $1,420\n- Real owner: 'I did not place these orders'\n- Password changed from the new session - the owner can no longer log in\nRecommended decision: block at step 4 (takeover would complete at step 8)\nCaught before takeover: True, steps early: 4\nSource scenario: P3A",
+      "metadata": {
+        "scenario_id": "P3A",
+        "pattern": "P3",
+        "cluster": "P3",
+        "memory_key": "P3A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-eae13c3e",
+      "ticket_id": "P4A",
+      "cluster": "P4",
+      "memory_text": "PATTERN [P4 — account takeover]\nAttacker identifiers: fp-88c1\nSignal sequence:\n- Caller claiming to be the owner reports a stolen phone and asks to change the account phone number to +1-415-555-0142. K\n- Support note: identity check incomplete (2 of 4 checks passed). Request escalated; a second agent approves the change.\n- Account phone number changed to +1-415-555-0142\n- Password reset requested via SMS to the new number\n- Password changed via SMS reset\n- Login from a new device (fp-88c1), new location\n- Device fp-88c1 enrolled\n- Test order $2.99\n- Shipping address changed\n- Order $1,800\n- Step-up challenge on the payout change failed - 2FA not passed\n- Payout bank account changed\n- Real owner: 'My phone stopped working yesterday and now I cannot log in'\nRecommended decision: block at step 3 (takeover would complete at step 5)\nCaught before takeover: True, steps early: 2\nSource scenario: P4A",
+      "metadata": {
+        "scenario_id": "P4A",
+        "pattern": "P4",
+        "cluster": "P4",
+        "memory_key": "P4A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-a81e699b",
+      "ticket_id": "P5A",
+      "cluster": "P5",
+      "memory_text": "PATTERN [P5 — account takeover]\nAttacker identifiers: fp-c308\nSignal sequence:\n- Login with a valid session token from a new device (Linux, Firefox, fp-c308), Berlin, DE - owner is based in Mumbai; no \n- Device Linux / Firefox (fp-c308) enrolled\n- Notification email changed to a new address\n- Shipping address changed to Berlin, DE\n- Test order $5.99\n- Order $2,600 - bulk spices, expedited shipping\n- Step-up challenge on the payout change failed - 2FA not passed\n- Payout bank account changed\n- Second order $1,300\n- Password changed from the new session - the owner can no longer log in\n- Real owner: 'I never logged in from Berlin; these orders are not mine'\nRecommended decision: block at step 4 (takeover would complete at step 6)\nCaught before takeover: True, steps early: 2\nSource scenario: P5A",
+      "metadata": {
+        "scenario_id": "P5A",
+        "pattern": "P5",
+        "cluster": "P5",
+        "memory_key": "P5A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-0a513618",
+      "ticket_id": "P6A",
+      "cluster": "P6",
+      "memory_text": "PATTERN [P6 — account takeover]\nAttacker identifiers: fp-6a14, accounts.helpdesk.9@gmail.com\nSignal sequence:\n- Support note: verification incomplete (3 of 5 checks passed); change approved after the caller answers a backup security\n- Account email changed to accounts.helpdesk.9@gmail.com\n- Password reset requested to the new email\n- Password changed\n- Login from a new device (fp-6a14)\n- Device fp-6a14 enrolled\n- Test order $3.99\n- Shipping address changed\n- Order $2,200\n- Step-up challenge on the payout change failed - 2FA not passed\n- Payout bank account changed\nRecommended decision: block at step 5 (takeover would complete at step 6)\nCaught before takeover: True, steps early: 1\nSource scenario: P6A",
+      "metadata": {
+        "scenario_id": "P6A",
+        "pattern": "P6",
+        "cluster": "P6",
+        "memory_key": "P6A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-f2984581",
+      "ticket_id": "P8A",
+      "cluster": "P8",
+      "memory_text": "PATTERN [P8 — account takeover]\nAttacker identifiers: fp-e5d0\nSignal sequence:\n- Failed login with an old password from a new device (fp-e5d0) - account dormant for 11 months\n- Password reset requested after 11 months of inactivity\n- Password changed\n- Login from new device fp-e5d0, Bucharest, RO - new country\n- Device fp-e5d0 enrolled\n- 2FA push declined\n- Payout bank account changed\n- Real owner: 'I have not used this account in a year'\nRecommended decision: block at step 4 (takeover would complete at step 7)\nCaught before takeover: True, steps early: 3\nSource scenario: P8A",
+      "metadata": {
+        "scenario_id": "P8A",
+        "pattern": "P8",
+        "cluster": "P8",
+        "memory_key": "P8A",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    },
+    {
+      "item_id": "hitl-64b07edd",
+      "ticket_id": "U-09",
+      "cluster": "novel",
+      "memory_text": "PATTERN [novel — account takeover]\nAttacker identifiers: fp-7d2e, orders@orderloop-support.net\nSignal sequence:\n- Login with a valid session token from a new device (fp-7d2e), Auckland - owner is based in Wellington; no password was e\n- Device fp-7d2e enrolled\n- Notification email changed to orders@orderloop-support.net\n- Digital gift card $10\n- Digital gift card $15\n- Digital gift card $25 - third micro gift-card order in under an hour\n- Digital gift card $20\n- Digital gift card $30 - cumulative drain now $100\n- Digital gift card $40\n- Digital gift card $50\n- Real owner: 'I stopped receiving order emails'\nRecommended decision: block at step 4 (takeover would complete at step 8)\nCaught before takeover: True, steps early: 4\nSource scenario: U-09",
+      "metadata": {
+        "scenario_id": "U-09",
+        "pattern": "novel",
+        "cluster": "novel",
+        "memory_key": "U-09",
+        "source": "agent",
+        "agent": "pipeline",
+        "run_id": "FRAUD1"
+      },
+      "status": "approved",
+      "proposed_by": "pipeline",
+      "proposed_at": "2026-11-28T18:11:39+00:00",
+      "decided_by": "auto-test",
+      "decided_at": "2026-11-28T18:11:39+00:00",
+      "reject_reason": "",
+      "note": ""
+    }
+  ],
+  "audit": [
+    {
+      "event": "proposed",
+      "item_id": "hitl-f1e30ab7",
+      "ticket_id": "P1A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-f1e30ab7",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-03f8fc7b",
+      "ticket_id": "P2A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-03f8fc7b",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-47301882",
+      "ticket_id": "P3A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-47301882",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-eae13c3e",
+      "ticket_id": "P4A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-eae13c3e",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-a81e699b",
+      "ticket_id": "P5A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-a81e699b",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-0a513618",
+      "ticket_id": "P6A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-0a513618",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-f2984581",
+      "ticket_id": "P8A",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-f2984581",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    },
+    {
+      "event": "proposed",
+      "item_id": "hitl-64b07edd",
+      "ticket_id": "U-09",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "pipeline"
+    },
+    {
+      "event": "approved",
+      "item_id": "hitl-64b07edd",
+      "at": "2026-11-28T18:11:39+00:00",
+      "by": "auto-test"
+    }
+  ]
+}
