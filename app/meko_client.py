@@ -24,6 +24,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -40,6 +41,64 @@ MEKO_CLI = Path.home() / "workspace" / "custom-connectors" / "custom.meko" / "bi
 # agent_id as conversation_create; per-call agent attribution (triage vs
 # specialist) still travels on memory_add / context_search themselves.
 CONVERSATION_AGENT_ID = "meko_agent"
+
+
+# ---------------------------------------------------------------------------
+# Stub denylist (Fase 1 fix, 11 Dec 2026) — CANONICAL definition.
+# ---------------------------------------------------------------------------
+# The 8-seed live smoke (run FRAUD4, 10 Dec 2026) left 5 auto-captured
+# stub memories in datapack orderloop-fraud-1. Meko auto-extracted one
+# fact memory per recorded conversation turn (the harness's minimal
+# decision-only turn); each stub is an empty shell — no pattern label,
+# no attacker identifiers, no signal sequence — and P4A's stub even
+# fabricates a link ("related to P3A") that never happened. Left
+# unfiltered, these stubs reach Triage/Verifier through the general
+# ``_scenario_query`` retrieval path (only the Investigator is
+# identifier-gated) and can anchor a wrong label or a false reuse.
+#
+# The stubs are NOT deleted (deletion is irreversible, does not refund
+# quota, and would destroy the audit trail); they are filtered here, at
+# the retrieval-normalisation layer every client implementation funnels
+# through, so no agent ever sees one:
+#   * by id — the 5 known stub UUIDs (exact match, case-insensitive);
+#   * by text — any hit whose text matches the auto-extraction phrasing
+#     "referenced a topic titled 'Scenario ..." (catches future stubs
+#     whose ids are not in the denylist yet).
+# ``app/agents.py`` applies the same helper as defence-in-depth at the
+# prompt-assembly layer; the definition lives ONLY here. P1 (the
+# HITL-approved pattern, id b17df3a8-...) matches neither rule and is
+# unaffected. ``memory_get_all`` is deliberately NOT filtered: it is the
+# admin/audit read path used to verify the datapack still holds all 6
+# memories.
+BLOCKED_STUB_MEMORY_IDS: frozenset[str] = frozenset({
+    "5d44a22b-c292-4ecf-b1ed-262c1924e9fb",  # P3A stub
+    "f05be254-d025-4d53-b111-e9eb382d164a",  # P4A stub (fabricated "related to P3A")
+    "9848d165-ea02-483b-bd04-b80ba9c2dab9",  # P5A stub
+    "b7de8cc1-d03b-4f6f-97d7-937b729672e0",  # P6A stub
+    "4a905cff-c53f-424b-bc9c-3d373c86972c",  # P8A stub
+})
+_STUB_TEXT_RE = re.compile(r"referenced a topic titled\s+'Scenario",
+                            re.IGNORECASE)
+
+
+def is_blocked_memory_hit(hit: dict) -> bool:
+    """True when a memory hit is a known auto-capture stub (by id) or
+    matches the stub auto-extraction phrasing (by text).
+
+    Accepts any hit shape: normalised (``memory_id``/``text``), server
+    (``id``/``memory``), or ``memory_get_all`` (``id``/``data``)."""
+    if not isinstance(hit, dict):
+        return False
+    hit_id = str(hit.get("memory_id") or hit.get("id") or "").strip().lower()
+    if hit_id and hit_id in BLOCKED_STUB_MEMORY_IDS:
+        return True
+    text = (hit.get("text") or hit.get("memory") or hit.get("data") or "")
+    return bool(text) and _STUB_TEXT_RE.search(str(text)) is not None
+
+
+def filter_blocked_memory_hits(hits: list) -> list:
+    """Drop stub hits from a memory-hit list (order preserved)."""
+    return [h for h in (hits or []) if not is_blocked_memory_hit(h)]
 
 
 class MekoConfigError(RuntimeError):
@@ -225,6 +284,8 @@ class FakeMekoClient(BaseMekoClient):
                 mem_hits.append({"memory_id": mem["id"], "text": mem["text"],
                                  "score": score, "metadata": mem.get("metadata", {})})
         mem_hits.sort(key=lambda h: -h["score"])
+        # Stub denylist (Fase 1 fix): auto-captured stubs never reach agents.
+        mem_hits = filter_blocked_memory_hits(mem_hits)
         kb_hits = []
         if self.kb is not None:
             for doc in self.kb.search(query, limit=limit):
@@ -260,6 +321,8 @@ class FakeMekoClient(BaseMekoClient):
         self._record("memory_search", {"query": query})
         hits = [m for m in self.memories if self._score(query, m["text"]) > 0]
         hits.sort(key=lambda m: -self._score(query, m["text"]))
+        # Stub denylist (Fase 1 fix): auto-captured stubs never reach agents.
+        hits = filter_blocked_memory_hits(hits)
         return {"ok": True, "results": hits[:limit]}
 
     def memory_get_all(self, promoted: bool = False, agent_id: str = "") -> dict:
@@ -467,7 +530,14 @@ class MekoCLIClient(BaseMekoClient):
 
     @staticmethod
     def _normalize_memory_hits(hits: list) -> list:
-        """Map server memory rows to the app's hit shape."""
+        """Map server memory rows to the app's hit shape.
+
+        Stub denylist (Fase 1 fix): known auto-capture stubs (by id) and
+        any hit matching the stub auto-extraction phrasing (by text) are
+        dropped here — this is the choke point every real-client
+        retrieval path (``context_search`` via ``_normalize_search`` and
+        ``memory_search``) funnels through.
+        """
         out = []
         for hit in hits or []:
             if not isinstance(hit, dict):
@@ -478,12 +548,15 @@ class MekoCLIClient(BaseMekoClient):
                     meta = json.loads(meta)
                 except json.JSONDecodeError:
                     meta = {}
-            out.append({
+            entry = {
                 "memory_id": hit.get("memory_id") or hit.get("id", ""),
                 "text": hit.get("text") or hit.get("memory", ""),
                 "score": hit.get("score"),
                 "metadata": meta or {},
-            })
+            }
+            if is_blocked_memory_hit(entry):
+                continue
+            out.append(entry)
         return out
 
     @staticmethod

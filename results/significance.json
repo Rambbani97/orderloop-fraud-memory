@@ -1,0 +1,93 @@
+{
+  "method": "Per-scenario means across 3 runs per condition; paired t-test (two-sided) + percentile bootstrap 95% CI (10,000 resamples, seed 20261130) on FRAUD minus BASE. Human rating: Welch t-test + bootstrap CI, independent groups. Pure stdlib implementation (no numpy/scipy in the fraud venv); validated against scipy 1.11.4.",
+  "unit_of_analysis": "scenario (n=36). The 3 runs solve the same 36 scenarios, so 108 run-observations are NOT independent; per-scenario means are the unit.",
+  "caveats": [
+    "Same 36 scenarios in both conditions, so paired tests are valid, but the 3 runs per condition share scenarios \u2014 run-to-run variation within a scenario is averaged out, not modelled.",
+    "Quality-auto is a rubric score (0-100), not a human gold standard; the blind human rating is the independent check.",
+    "Quality diffs are NOT normal (Shapiro-Wilk W=0.862, p=0.0004; 12/36 scenarios tied at diff 0): the paired t-test for quality is backed by the bootstrap CI, which assumes no normality \u2014 both agree the quality gap is not significant.",
+    "Tokens are exact API usage counts, not estimates.",
+    "Human rating groups are independent samples (different items per condition), hence Welch, not paired.",
+    "Repeat-hit rate is 0.125 in every FRAUD run (only pattern P1 ever entered memory): the Investigator almost never labels a pattern correctly (pattern accuracy 0.389-0.444 per run, 0.407 pooled), so the memory mechanism was barely exercised \u2014 token savings come from the leaner FRAUD pipeline (retrieve-first, short context), not from reusing memorized patterns.",
+    "Human rating is coarse (quick-tap scores, 40/72 on just two values, 50 and 85); it can only detect large quality gaps.",
+    "FRAUD runs share one accumulating Meko datapack by design, so the 3 FRAUD runs are sequential, not independent replicates."
+  ],
+  "quality": {
+    "label": "quality_auto_per_scenario_mean",
+    "n_scenarios": 36,
+    "base_mean": 87.37,
+    "fraud_mean": 84.26,
+    "mean_diff_fraud_minus_base": -3.11,
+    "median_diff": 0.0,
+    "sd_diff": 14.52,
+    "paired_t": -1.287,
+    "p_two_sided": 0.20650620734002323,
+    "p_two_sided_rounded": 0.2065,
+    "bootstrap_95ci_diff": [
+      -8.09,
+      1.43
+    ],
+    "bootstrap_n": 10000,
+    "bootstrap_seed": 20261130,
+    "shapiro_wilk_diff": {
+      "W": 0.862,
+      "p": 0.0004
+    },
+    "n_scenarios_fraud_better": 10,
+    "n_scenarios_base_better": 14,
+    "n_scenarios_tied": 12
+  },
+  "tokens": {
+    "label": "total_tokens_per_scenario_mean",
+    "n_scenarios": 36,
+    "base_mean": 24068.27,
+    "fraud_mean": 5321.98,
+    "mean_diff_fraud_minus_base": -18746.29,
+    "median_diff": -18761.67,
+    "sd_diff": 650.26,
+    "paired_t": -172.974,
+    "p_two_sided": 6.457226408766763e-53,
+    "p_two_sided_rounded": 0.0,
+    "bootstrap_95ci_diff": [
+      -18952.2,
+      -18539.17
+    ],
+    "bootstrap_n": 10000,
+    "bootstrap_seed": 20261130,
+    "shapiro_wilk_diff": {
+      "W": 0.97,
+      "p": 0.4186
+    },
+    "n_scenarios_fraud_better": 0,
+    "n_scenarios_base_better": 36,
+    "n_scenarios_tied": 0,
+    "token_ratio": {
+      "ratio_of_means_fraud_over_base": 0.221,
+      "mean_per_scenario_ratio": 0.221,
+      "median_per_scenario_ratio": 0.214,
+      "bootstrap_95ci_mean_ratio": [
+        0.214,
+        0.228
+      ],
+      "savings_factor": 4.52
+    }
+  },
+  "human_rating": {
+    "label": "human_blind_rating",
+    "n_base": 36,
+    "n_fraud": 36,
+    "base_mean": 76.53,
+    "fraud_mean": 76.67,
+    "mean_diff_fraud_minus_base": 0.14,
+    "welch_t": 0.037,
+    "welch_df": 69.29,
+    "p_two_sided": 0.97090641642514,
+    "p_two_sided_rounded": 0.9709,
+    "bootstrap_95ci_diff": [
+      -7.08,
+      7.64
+    ],
+    "bootstrap_n": 10000,
+    "bootstrap_seed": 20261130,
+    "note": "Two independent groups (different sampled items per condition). Human scores are coarse quick-tap values (14/72 exactly 50, 26/72 exactly 85); the near-zero gap is the finding, not a failure to detect one."
+  }
+}

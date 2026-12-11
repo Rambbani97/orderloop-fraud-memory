@@ -40,11 +40,12 @@ never into a prompt.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from app.kb import LocalKB
 from app.llm import LLMClient
-from app.meko_client import BaseMekoClient
+from app.meko_client import BaseMekoClient, filter_blocked_memory_hits
 from app.mock_fraud import MockFraudWorld
 
 CONDITION_BASE = "BASE"
@@ -74,6 +75,32 @@ location and usual behaviour are exonerating.
 "pattern_guess": "P1|P2|P3|P4|P5|P6|P7|P8|novel|none", "confidence": 0.0-1.0, \
 "summary": "..."}"""
 
+# Closed-set pattern cards (Langkah 2 tuning, 11 Dec 2026): one line per
+# known pattern, distilled from kb/ playbooks 01–09. Appended to every
+# Investigator prompt (both conditions, so the comparison stays fair) and
+# printed in the HITL approve UI (scripts/approve_pending.py) so the human
+# approver judges a candidate label against the same cards the agent used.
+PATTERN_CARDS = """PATTERN CARDS — classify the signal sequence against these 8 known patterns
+(one line each; distilled from kb/ playbooks 01–09). Pick exactly one label.
+Use "novel" only when no card fits; use "none" when the signals are
+legitimate. A retrieved memory corroborates a label but never decides it:
+the label must fit the signal sequence against the cards below. A memory
+is shown to you only when >=1 attacker identifier matched exactly; a
+memory that did not match is deliberately hidden, so the absence of a
+memory is NOT evidence of a new pattern. If two cards fit, pick the one
+whose distinguishing signal appears first in the sequence and say which
+other card you ruled out and why.
+- P1 credential stuffing: burst of 3+ failed logins from the same IP range, then a success on a new device in a new country, then reset + notification-email change.
+- P2 new device + location: login success from a new device in a never-seen country with NO failure burst, then an immediate password reset/change.
+- P3 test transactions → cash-out: micro test orders (often gift cards), then shipping-address change, then a large order, then a payout-bank change.
+- P4 SIM-swap / phone change: phone number changed via support with incomplete identity verification, then an SMS password reset within the hour, then login from a new device.
+- P5 phishing / session hijack: login with a valid session token and NO password step, from a new device in a new country, then email change, test orders, large order.
+- P6 support social engineering: info-gathering support contact first, caller fails some identity checks, account email changed to a free-mail address, then a reset to the new email.
+- P7 fraud ring: the same device fingerprint, IP range, or attacker email across several unrelated accounts, repeating the same operation sequence.
+- P8 dormant account: password reset after 6+ months of inactivity, then login from a new device in a new country and an immediate large order.
+- novel: none of the 8 cards fits — describe the new sequence instead of forcing a P1–P8 label.
+- none: legitimate — the signals are explained by a known device, 2FA passed, usual location, or usual behaviour."""
+
 SYSTEM_PROMPT_INVESTIGATOR = """You are the investigator for OrderLoop's account-security team. Triage \
 has extracted risk signals from an account's event stream. Your job is to \
 correlate the signals across channels, check them against past attacker \
@@ -96,7 +123,7 @@ legitimate behaviour (known device, 2FA passed, usual location).
 - Answer with a single JSON object only, no other text:
 {"pattern": "P1|P2|P3|P4|P5|P6|P7|P8|novel|none", "pattern_confidence": 0.0-1.0, \
 "cross_channel_evidence": ["..."], "used_memory": false, "memory_summary": null, \
-"recommended_decision": "allow|step-up|block", "decision_step": 1, "reasoning": "..."}"""
+"recommended_decision": "allow|step-up|block", "decision_step": 1, "reasoning": "..."}""" + "\n\n" + PATTERN_CARDS
 
 SYSTEM_PROMPT_VERIFIER = """You are the verifier for OrderLoop's account-security team. The \
 investigator has recommended a decision for an account's event stream. \
@@ -250,6 +277,68 @@ def prefer_pattern_memories(hits: list) -> list:
 prefer_fix_memories = prefer_pattern_memories
 
 
+# ---------------------------------------------------------------------------
+# Identifier-gated memory display (Langkah 2 tuning, 11 Dec 2026)
+# ---------------------------------------------------------------------------
+# Diagnosis (Langkah 1): with only the P1 pattern in memory, the FRAUD
+# investigator's top-5 retrieval was dominated by that one P1 memory, and
+# the agent anchored on it (labelled P1 or none on 11/75 attacks). The fix
+# splits the investigator's retrieval in two: the memory query carries
+# ONLY the attacker identifiers extracted from this scenario's events, and
+# a pattern memory is shown ONLY when >=1 identifier matches it exactly.
+# The KB query is separate (signal order, local KB) — see
+# _assemble_investigator_context(). The triage/verifier steps keep the
+# single full-scenario query: this change is scoped to the investigator,
+# the agent that names the pattern. Residual anchoring path (known):
+# triage's pattern_guess still reaches the investigator via query_extra.
+
+_IDENTIFIER_PATTERNS = (
+    r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b",          # IPv4
+    r"\bfp-[0-9a-f]{4}\b",                               # device fingerprint
+    r"\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b",         # email
+    r"\+\d[\d\s\-()]{7,}\d",                             # phone (+1-415-555-0142)
+)
+
+
+def _extract_identifiers(events: list[dict]) -> list[str]:
+    """Attacker identifiers from the event stream: IPs, device
+    fingerprints, emails and phone numbers. Only event details are
+    scanned — never the account header (the victim's usual device / name
+    must never count as an attacker identifier)."""
+    text = "\n".join(e.get("detail", "") for e in events)
+    ids: list[str] = []
+    for pat in _IDENTIFIER_PATTERNS:
+        for m in re.findall(pat, text):
+            m = m.strip().rstrip(".,;")
+            if m and m not in ids:
+                ids.append(m)
+    return ids
+
+
+def gate_memory_hits(hits: list, identifiers: list[str]) -> tuple[list, list, int]:
+    """Identifier gate: keep only pattern-memory hits whose text contains
+    >=1 scenario identifier verbatim.
+
+    Returns ``(shown, matched_identifiers, hidden_count)``. With no
+    identifiers observed, nothing is shown (the agent must judge from the
+    signals and the pattern cards alone). Matching is exact-substring on
+    the full identifier — an IP range (/24) or a similar-looking email
+    does NOT count; P1C still matches via its unchanged fingerprint and
+    attacker email after its IP rotated.
+    """
+    if not identifiers:
+        return [], [], len(hits)
+    shown: list = []
+    matched: set[str] = set()
+    for hit in hits:
+        text = hit.get("text", "") or ""
+        hit_ids = [i for i in identifiers if i in text]
+        if hit_ids:
+            shown.append(hit)
+            matched.update(hit_ids)
+    return shown, sorted(matched), len(hits) - len(shown)
+
+
 def _format_search_results(search: dict) -> str:
     """Render context_search buckets as prompt text for the LLM."""
     buckets = search.get("buckets", {}) if isinstance(search, dict) else {}
@@ -321,7 +410,8 @@ def _scenario_header(view: dict) -> str:
 
 
 def assemble_context(agent_name: str, agent_id: str, view: dict,
-                     ctx: AgentContext, query_extra: str = "") -> tuple[str, dict, dict | None]:
+                     ctx: AgentContext, query_extra: str = "",
+                     kb_query: str = "") -> tuple[str, dict, dict | None]:
     """Build the shared context for one agent step.
 
     Returns ``(context_text, stats, memory_hit)`` where ``stats`` holds the
@@ -332,6 +422,16 @@ def assemble_context(agent_name: str, agent_id: str, view: dict,
     (every prior agent's raw output verbatim). No Meko call.
     FRAUD: one ``context_search`` for this agent's step; only the retrieved
     snippets, plus the short handoff summaries of prior agents.
+    FRAUD investigator (Langkah 2): the step is split in two — (a) a Meko
+    ``context_search`` whose query is ONLY the attacker identifiers, with
+    the result passed through the identifier gate (a pattern memory is
+    shown only on an exact identifier match); (b) a LOCAL KB lookup
+    (``ctx.kb.search``, no Meko call) queried by signal order
+    (``kb_query`` — triage's signals — falling back to the scenario
+    query). The Meko KB bucket of search (a) is discarded: it was
+    retrieved by identifiers, not by signals. Still exactly one Meko
+    ``context_search`` per agent per scenario (3/scenario), so the
+    protocol check and the quota math are unchanged.
     """
     if ctx.condition == CONDITION_BASE:
         parts = [f"FULL KNOWLEDGE BASE ({len(ctx.kb.docs)} articles):",
@@ -347,6 +447,8 @@ def assemble_context(agent_name: str, agent_id: str, view: dict,
         return text, {"context_chars": len(text), "mode": "BASE"}, None
 
     # FRAUD: retrieve only what is relevant for this step.
+    if agent_name == "investigator":
+        return _assemble_investigator_context(view, ctx, agent_id, kb_query)
     query = _scenario_query(view)
     if query_extra:
         query += f"\n{query_extra}"
@@ -356,6 +458,11 @@ def assemble_context(agent_name: str, agent_id: str, view: dict,
     ctx.log("context_search", {"agent": agent_name,
                                "match_quality": search.get("match_quality")})
     mem_hits = (search.get("buckets") or {}).get("memory", []) or []
+    # Stub denylist, defence-in-depth (Fase 1 fix): the canonical filter
+    # lives in app.meko_client (applied at normalisation); re-applying
+    # the same helper here guarantees no stub ever reaches an agent
+    # prompt even if a client implementation bypasses normalisation.
+    mem_hits = filter_blocked_memory_hits(mem_hits)
     mem_hits = prefer_pattern_memories(mem_hits)
     if isinstance(search.get("buckets"), dict):
         search["buckets"]["memory"] = mem_hits
@@ -378,6 +485,85 @@ def _scenario_query(view: dict) -> str:
     for e in view["events"]:
         parts.append(f"step {e['step']} [{e['channel']}] {e['type']}: {e['detail']}")
     return "\n".join(parts)
+
+
+def _assemble_investigator_context(view: dict, ctx: AgentContext,
+                                   agent_id: str, kb_query: str = ""
+                                   ) -> tuple[str, dict, dict | None]:
+    """Investigator context, split retrieval (Langkah 2 tuning).
+
+    (a) Memory: one Meko ``context_search`` whose query is ONLY the
+    attacker identifiers from this scenario's events. Pattern memories
+    are pattern-first sorted (``prefer_pattern_memories``) and then
+    identifier-gated — a hit is shown only on an exact identifier match.
+    The search's KB/conversation buckets are discarded (retrieved by
+    identifiers, not by signals).
+    (b) KB: a LOCAL ``ctx.kb.search`` (no Meko call) queried by signal
+    order — the triage signals in sequence, falling back to the scenario
+    query when triage extracted no signals. Local KB is the same 12
+    articles the datapack KB was seeded from, so content is equivalent.
+
+    Memory-hit lines keep the exact ``MEMORY HIT (cluster X, id Y): ...``
+    format the stub LLM parses (tests/test_llm_stub.py); KB lines keep
+    the ``KB ARTICLE [title]: excerpt`` format.
+    """
+    identifiers = _extract_identifiers(view.get("events", []))
+    if identifiers:
+        mem_query = ("Attacker identifiers observed in this scenario: "
+                     + ", ".join(identifiers))
+    else:
+        mem_query = ("No attacker identifiers (IP, device fingerprint, "
+                     "email, phone) observed in this scenario.")
+    search = ctx.meko.context_search(mem_query, limit=5,
+                                     conversation_id=ctx.conversation_id,
+                                     agent_id=agent_id)
+    ctx.log("context_search", {"agent": "investigator",
+                               "match_quality": search.get("match_quality"),
+                               "query": "identifiers-only"})
+    mem_hits = (search.get("buckets") or {}).get("memory", []) or []
+    # Stub denylist, defence-in-depth (Fase 1 fix — same helper as the
+    # general path above): a stub whose text was doctored to contain a
+    # scenario identifier would otherwise pass the identifier gate.
+    mem_hits = filter_blocked_memory_hits(mem_hits)
+    mem_hits = prefer_pattern_memories(mem_hits)
+    shown, matched, hidden = gate_memory_hits(mem_hits, identifiers)
+    memory_hit = shown[0] if shown else None
+
+    signal_query = kb_query.strip() if kb_query else _scenario_query(view)
+    kb_hits = ctx.kb.search(signal_query, limit=3) if ctx.kb is not None else []
+
+    lines = []
+    if ctx.handoff:
+        lines.append("HANDOFF FROM PRIOR AGENTS (short summaries):")
+        for name, summary in ctx.handoff.items():
+            lines.append(f"- {name}: {summary}")
+    if shown:
+        lines.append(
+            "RETRIEVED PATTERN MEMORY — shown only because >=1 attacker "
+            f"identifier matches exactly (matched: {', '.join(matched)}):")
+        for hit in shown:
+            meta = hit.get("metadata", {}) or {}
+            lines.append(
+                f"MEMORY HIT (cluster {meta.get('cluster', '?')}, "
+                f"id {hit.get('memory_id')}): {hit.get('text', '')}")
+    else:
+        lines.append(
+            "(no pattern memory matches any attacker identifier in this "
+            "scenario — judge from the signals and the pattern cards; "
+            "absence of a memory is not evidence of a new pattern)")
+    lines.append(
+        "KNOWLEDGE BASE (local retrieval, queried by signal order):")
+    if kb_hits:
+        for doc in kb_hits:
+            lines.append(f"KB ARTICLE [{doc.get('title', '')}]: {doc.get('excerpt', '')}")
+    else:
+        lines.append("(no KB article matched the signals)")
+    text = "\n".join(lines)
+    stats = {"context_chars": len(text), "mode": "FRAUD",
+             "memory_hits": len(shown), "memory_hits_gated_out": hidden,
+             "matched_identifiers": matched, "kb_local_hits": len(kb_hits),
+             "memory_query_identifiers": identifiers}
+    return text, stats, memory_hit
 
 
 class TriageAgent:
@@ -428,15 +614,18 @@ class InvestigatorAgent:
     def handle(self, view: dict, ctx: AgentContext,
                triage_plan: dict) -> dict:
         ctx.log("investigator_received", {"scenario_id": view["id"]})
+        signals = triage_plan.get("signals") or []
+        kb_query = " ".join(
+            str(s.get("signal", "")) for s in signals if isinstance(s, dict))
         context_text, stats, memory_hit = assemble_context(
             "investigator", self.agent_id, view, ctx,
             query_extra=f"Triage: risk {triage_plan.get('risk_level', '?')}, "
                         f"pattern guess {triage_plan.get('pattern_guess', '?')}, "
-                        f"summary: {triage_plan.get('summary', '')}")
+                        f"summary: {triage_plan.get('summary', '')}",
+            kb_query=kb_query)
         system = SYSTEM_PROMPT_INVESTIGATOR
         if ctx.condition == CONDITION_FRAUD:
             system += "\n" + SYSTEM_PROMPT_MEMORY_SENTENCE
-        signals = triage_plan.get("signals") or []
         sig_lines = "\n".join(
             f"- step {s.get('step')} [{s.get('channel')}] {s.get('signal', '')} "
             f"({s.get('severity', '')})"

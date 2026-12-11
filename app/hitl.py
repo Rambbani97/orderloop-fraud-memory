@@ -21,6 +21,12 @@ from pathlib import Path
 
 REJECT_REASONS = ("too_specific", "duplicate", "wrong_fix", "sensitive", "other")
 
+# Labels an approver may assign when correcting a candidate proposal
+# (Langkah 2, change 3). "none" is deliberately excluded: approving a
+# "no pattern" item would write a non-pattern into memory — reject it
+# instead.
+CORRECTABLE_LABELS = ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "novel")
+
 
 @dataclass
 class HITLItem:
@@ -100,6 +106,47 @@ class HITLQueue:
                 item.decided_at = self._now()
                 self.audit.append({"event": "approved", "item_id": item_id,
                                    "at": item.decided_at, "by": decided_by})
+                self._save()
+                return item
+        return None
+
+    def correct_label(self, item_id: str, new_label: str,
+                      decided_by: str = "human") -> HITLItem | None:
+        """Correct a PENDING item's pattern label before approval
+        (Langkah 2, change 3 — the approver's side of the decoupled gate).
+
+        Updates the cluster, the metadata pattern/cluster, the
+        ``PATTERN [<label> — ...]`` header of the memory text, and the
+        note; the correction is written to the audit trail. The item stays
+        pending — the caller must still approve it (correcting is not
+        approving). Raises ValueError on an invalid label; returns None
+        when the item is not pending (already decided or unknown).
+        """
+        if new_label not in CORRECTABLE_LABELS:
+            raise ValueError(
+                f"new_label must be one of {CORRECTABLE_LABELS}")
+        for item in self.items:
+            if item.item_id == item_id and item.status == "pending":
+                old_label = (item.metadata or {}).get("pattern") or item.cluster
+                if old_label == new_label:
+                    return item  # no-op: already that label
+                item.cluster = new_label
+                item.metadata["pattern"] = new_label
+                item.metadata["cluster"] = new_label
+                item.metadata["label_corrected_from"] = old_label
+                item.metadata["label_candidate"] = False
+                lines = item.memory_text.split("\n")
+                if lines and lines[0].startswith("PATTERN ["):
+                    head, _, rest = lines[0].partition(" — ")
+                    lines[0] = f"PATTERN [{new_label} — {rest}" if rest \
+                        else f"PATTERN [{new_label}]"
+                    item.memory_text = "\n".join(lines)
+                item.note = (f"label corrected {old_label} -> {new_label} "
+                             f"by {decided_by}")
+                self.audit.append({"event": "label_corrected",
+                                   "item_id": item_id, "from": old_label,
+                                   "to": new_label, "at": self._now(),
+                                   "by": decided_by})
                 self._save()
                 return item
         return None

@@ -71,7 +71,7 @@ class ScenarioMetrics:
     verify_checks: dict = field(default_factory=dict)
     used_memory: bool = False
     memory_id: str | None = None
-    hitl_status: str = ""  # approved | rejected | pending | not_proposed
+    hitl_status: str = ""  # approved | rejected | pending | not_proposed | duplicate_skipped
     model: str = ""
     temperature: float = 0.0
     datapack_id: str = ""

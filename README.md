@@ -202,11 +202,47 @@ come from the **leaner FRAUD pipeline** (retrieve-first, short context —
 "retrieve-first is 4.5× cheaper at equal quality". The memory claim
 itself is unproven and needs a better labeller before it can be tested.
 
+### Update — FRAUD5 re-run, 11 Dec 2026
+
+After the runs above, the labelling bottleneck was attacked directly:
+closed-set pattern cards (P1–P8) in the Investigator prompt,
+identifier-gated memory display, HITL proposals decoupled from the
+investigator label (verified-caught seeds proposed as CANDIDATE, the
+human approver corrects the label), plus a denylist for five
+auto-captured stub memories and conversation capture switched off
+(see `docs/METHODOLOGY.md`). One full 36-scenario re-run (FRAUD5,
+same datapack, manual HITL, 108 Meko searches, $0):
+
+| Metric | FRAUD1–3 pooled | FRAUD5 |
+|---|---|---|
+| Repeat-hit rate | 0.125 | **0.250** (4/16) |
+| Caught-before-takeover | 0.947 | 0.800 (20/25) |
+| False positives | 0 | 0/11 |
+| Pattern accuracy | 0.407 | 0.722 |
+| Quality-auto mean | 84.26 | 82.7 |
+| Tokens / scenario | 5,322 | 7,104 |
+
+Six patterns (P1, P3, P4, P5, P6, P8) plus one novel pattern (U-09)
+were approved into memory during the run — P5 and U-09 via approver
+label correction — vs exactly one (P1) across FRAUD1–3. Repeat-hit
+doubled. Honest caveats: the caught rate is lower than the pooled
+FRAUD1–3 figure (single run; five misses individually explained in
+METHODOLOGY — two ran before their pattern's approval, one found the
+memory but still allowed, two had no memory because the Investigator
+anchored on P1); several repeat catches came from pattern
+cards/signals, not retrieval hits, so the improvement is not memory
+alone; and H1 (+20 pp caught vs BASE) remains unmet — BASE caught is
+0.907, so +20 pp was never reachable. The narrower claim FRAUD5
+supports: with a working labeller, the memory loop actually runs.
+
 ## Limitations
 
-- **Labelling bottleneck.** Pattern accuracy 0.407 pooled; only P1 in
-  memory. The repeat-memory hypothesis was not actually tested — the
-  experiment measures the pipeline, not the memory effect.
+- **Labelling bottleneck (partly fixed in FRAUD5).** In FRAUD1–3
+  pattern accuracy was 0.407 pooled and only P1 reached memory, so
+  those runs measure the pipeline, not the memory effect. FRAUD5
+  (pattern cards + approver-corrected labels) raised pattern accuracy
+  to 0.722 and planted seven patterns, but it is a single run, P2/P7
+  still anchor on P1, and approval timing contaminated P4B/P4C.
 - **Quality-auto is a rubric, not a gold standard.** The blind human
   rating is the independent check, and it is coarse (quick-tap scores);
   it rules out a large quality regression, nothing finer.

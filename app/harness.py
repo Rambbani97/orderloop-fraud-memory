@@ -54,7 +54,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.agents import (CONDITION_BASE, CONDITION_FRAUD, AgentContext,
-                        run_pipeline, sanitize_scenario)
+                        _extract_identifiers, run_pipeline, sanitize_scenario)
 from app.hitl import HITLQueue
 from app.kb import LocalKB
 from app.llm import LLMClient
@@ -257,25 +257,29 @@ def build_trace_messages(scenario: dict, result) -> list[dict]:
     ]
 
 
-def _extract_identifiers(events: list[dict]) -> list[str]:
-    """Attacker identifiers from the event stream: IP addresses, device
-    fingerprints and attacker-controlled emails. These are what a repeat
-    matches on — the point of a fraud pattern memory. Victim identifiers
-    (owner name, company) are never included."""
-    text = "\n".join(e.get("detail", "") for e in events)
-    ids: list[str] = []
-    for pat in (r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b",
-                r"\bfp-[0-9a-f]{4}\b",
-                r"\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b"):
-        for m in re.findall(pat, text):
-            if m not in ids:
-                ids.append(m)
-    # Collapse an IP range to its /24 (the repeat uses a different host
-    # in the same range) — keep the full IPs too, they are the evidence.
-    return ids
+def _hitl_cluster_decided(queue, cluster: str) -> str | None:
+    """Cluster dedup for HITL proposals (Langkah 2, always on).
+
+    Returns the status (``"approved"`` / ``"pending"``) of an existing
+    queue item for this pattern cluster, or None. A pattern whose seed
+    was already approved (or is still awaiting a decision) is never
+    re-proposed — the FRAUD2/FRAUD3 defect was re-proposing P1A twice
+    more after FRAUD1 had already approved it, because propose() never
+    looked at the queue. A *rejected* item does NOT block: the human
+    rejected that proposal text, so a later (possibly correctly labelled)
+    proposal for the same pattern must still reach them. Dedup is by
+    cluster/pattern, not by text similarity.
+    """
+    for item in queue.items:
+        meta = item.metadata or {}
+        if (meta.get("cluster") or item.cluster) == cluster \
+                and item.status in ("approved", "pending"):
+            return item.status
+    return None
 
 
-def build_memory_text(scenario: dict, result, verify: dict) -> str:
+def build_memory_text(scenario: dict, result, verify: dict,
+                      label_candidate: bool = False) -> str:
     """Human-readable pattern text proposed to HITL (victim-agnostic).
 
     Carries the attacker identifiers (IP range, device fingerprint,
@@ -283,6 +287,11 @@ def build_memory_text(scenario: dict, result, verify: dict) -> str:
     sequence, the recommended decision and step, and the verification
     outcome. The victim's name/company and the account's usual
     identifiers are NOT in the text.
+
+    ``label_candidate`` (Langkah 2, change 3 — only when the
+    ``hitl_decouple_label`` flag is ON): the investigator's label was NOT
+    verified correct, so the proposal is marked as a candidate the
+    approver may relabel (P1–P8/novel) in the approve UI.
     """
     gt = scenario.get("ground_truth") or {}
     checks = verify.get("checks") or {}
@@ -302,6 +311,11 @@ def build_memory_text(scenario: dict, result, verify: dict) -> str:
                  f"(takeover would complete at step {gt.get('takeover_step')})")
     lines.append(f"Caught before takeover: {checks.get('caught_before_takeover')}, "
                  f"steps early: {checks.get('steps_early')}")
+    if label_candidate:
+        lines.append("Label status: CANDIDATE — the investigator's label was "
+                     "not verified correct; the approver may correct it "
+                     "(P1–P8/novel) with: scripts/approve_pending.py approve "
+                     "<item_id> --label <PATTERN>")
     lines.append(f"Source scenario: {scenario['id']}")
     return "\n".join(lines)
 
@@ -352,6 +366,23 @@ class Harness:
     hitl_wait: bool = True  # manual FRAUD: wait for the decision before next scenario
     hitl_wait_timeout_s: float = 1800.0  # max wait per proposed pattern (30 min)
     hitl_wait_poll_s: float = 10.0  # disk poll interval while waiting
+    hitl_decouple_label: bool = False  # Langkah 2, change 3 — DEFAULT OFF.
+    # When False (default): the HITL gate is unchanged — only VERIFIED +
+    # PATTERN-CORRECT patterns are proposed. When True: every verified-caught
+    # attack seed is proposed with its investigator label marked CANDIDATE,
+    # and the approver may correct the label in the approve UI. Activation
+    # changes the HITL contract (labelling burden moves to the human) and
+    # needs the user's explicit approval — see docs/METHODOLOGY.md
+    # "Retrieval tuning (Langkah 2)". CLI: --hitl-decouple-label.
+    conversation_capture_enabled: bool = True  # Fase 1 fix — DEFAULT ON.
+    # When True (default): unchanged behaviour — after a pattern is
+    # proposed to HITL (pending/approved), the harness logs one minimal
+    # decision-only turn via conversation_capture. When False, no turn is
+    # ever recorded: Meko can no longer auto-extract stub fact memories
+    # from the run (the mechanism that planted the 5 stubs in the
+    # datapack during the FRAUD4 smoke). The re-run MUST use
+    # --no-conversation-capture (CLI) so no new stubs are planted.
+    # No other behaviour changes with this flag.
     results_dir: str | Path = "results"
     model: str = "stub-llm/1.0"
     temperature: float = 0.0
@@ -458,37 +489,53 @@ class Harness:
 
         # --- HITL: caught + correctly-labelled attack patterns are
         #     proposed as new memory (FRAUD only) -----------------------
+        # Default gate (unchanged): VERIFIED + PATTERN-CORRECT only.
+        # With hitl_decouple_label=True (change 3, OFF by default): every
+        # verified-caught seed is proposed, its investigator label marked
+        # CANDIDATE for the approver to correct. Cluster dedup (always
+        # on): a pattern already approved/pending in the queue is never
+        # re-proposed (fixes the P1A duplicates of FRAUD2/FRAUD3).
         hitl_status = "not_proposed"
         proposed_item = None
         pattern_correct = score.get("pattern_correct", False)
         if (self.condition == CONDITION_FRAUD
                 and gt.get("label") == "takeover"
                 and kind in ("first-time", "unique")
-                and result.verified and pattern_correct):
-            text = build_memory_text(scenario, result,
-                                     {"resolved": result.verified,
-                                      "checks": verify_checks})
-            metadata = {"scenario_id": scenario["id"],
-                        "pattern": result.investigator_pattern,
-                        "cluster": result.investigator_pattern,
-                        "memory_key": scenario["id"], "source": "agent",
-                        "agent": result.agent, "run_id": self.run_id}
+                and result.verified
+                and (pattern_correct or self.hitl_decouple_label)):
             # Refresh from disk first: an external approver (chat CLI /
             # dashboard) may have decided earlier items in another process;
             # proposing on a stale in-memory list would _save() those
             # decisions back to pending.
             self.hitl.refresh()
-            item = self.hitl.propose(scenario["id"],
-                                     result.investigator_pattern, text,
-                                     metadata, proposed_by=result.agent)
-            proposed_item = item
-            if self.hitl_mode == "auto":
-                # TEST-ONLY: violates the HITL rule; never for official runs.
-                self.hitl.approve(item.item_id, decided_by="auto-test")
-                self.meko.memory_add(text, metadata, agent_id="orderloop-triage")
-                hitl_status = "approved"
+            decided = _hitl_cluster_decided(self.hitl,
+                                            result.investigator_pattern)
+            if decided is not None:
+                hitl_status = "duplicate_skipped"
             else:
-                hitl_status = "pending"
+                label_candidate = self.hitl_decouple_label and not pattern_correct
+                text = build_memory_text(scenario, result,
+                                         {"resolved": result.verified,
+                                          "checks": verify_checks},
+                                         label_candidate=label_candidate)
+                metadata = {"scenario_id": scenario["id"],
+                            "pattern": result.investigator_pattern,
+                            "cluster": result.investigator_pattern,
+                            "memory_key": scenario["id"], "source": "agent",
+                            "agent": result.agent, "run_id": self.run_id,
+                            "label_candidate": label_candidate,
+                            "pattern_correct": pattern_correct}
+                item = self.hitl.propose(scenario["id"],
+                                         result.investigator_pattern, text,
+                                         metadata, proposed_by=result.agent)
+                proposed_item = item
+                if self.hitl_mode == "auto":
+                    # TEST-ONLY: violates the HITL rule; never for official runs.
+                    self.hitl.approve(item.item_id, decided_by="auto-test")
+                    self.meko.memory_add(text, metadata, agent_id="orderloop-triage")
+                    hitl_status = "approved"
+                else:
+                    hitl_status = "pending"
 
         # --- minimal conversation trace (FRAUD only) -------------------
         # A Meko turn is logged only when the scenario created shared memory
@@ -497,7 +544,12 @@ class Harness:
         # seeded the datapack with facts that outrank patterns. Reuse and
         # abstain decisions are traced in the harness metrics — which is
         # what the demo reads — not in Meko.
-        if self.condition == CONDITION_FRAUD and hitl_status != "not_proposed":
+        # Fase 1 fix: when conversation_capture_enabled is False
+        # (--no-conversation-capture), no turn is recorded at all, so no
+        # new auto-capture stub can be planted by the run.
+        if (self.conversation_capture_enabled
+                and self.condition == CONDITION_FRAUD
+                and hitl_status in ("pending", "approved")):
             try:
                 self.meko.conversation_capture(
                     ctx.conversation_id,

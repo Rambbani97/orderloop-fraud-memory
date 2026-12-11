@@ -22,6 +22,28 @@ in env vars, files, arguments or logs). No key is ever read from a file or print
 Official FRAUD runs use --hitl-mode manual: patterns wait in the queue and a
 human approves them via the dashboard (or scripts/approve_pending.py).
 
+--hitl-decouple-label (Langkah 2, change 3 — DEFAULT OFF): propose every
+verified-caught attack seed, with the investigator label marked CANDIDATE,
+instead of only verified + pattern-correct ones. The approver corrects the
+label with ``approve_pending.py approve <item> --label P1..P8|novel``.
+OFF by default: activation changes the HITL contract (labelling burden
+moves to the human) and needs the user's explicit approval — see
+docs/METHODOLOGY.md "Retrieval tuning (Langkah 2)". A pattern already
+approved/pending in the queue is never re-proposed (cluster dedup,
+always on — fixes the P1A duplicates of FRAUD2/FRAUD3).
+
+--only-ids P1A,P2A,... runs only those scenarios (dataset order); used for
+the 8-seed smoke (Langkah 2) so a --limit prefix is not needed.
+--no-hitl-wait skips the manual-mode wait after a proposal (smoke only:
+nothing is decided, nothing is written to Meko — proposals stay pending).
+
+--no-conversation-capture (Fase 1 fix, 11 Dec 2026): disables the
+harness's conversation_capture call for the whole run, so Meko cannot
+auto-extract new stub fact memories from the run's turns (the mechanism
+that planted the 5 stubs in the datapack during the FRAUD4 smoke).
+The re-run MUST use this flag. Default (flag absent) is unchanged
+behaviour: one minimal decision-only turn is logged per HITL proposal.
+
 FRAUD runs use ONE datapack for all runs (MEKO_DATAPACK_ID env, KB seeded
 with scripts/seed_kb.py) — the runs are sequential, not independent
 replicates: memory accumulates across runs by design. BASE runs never
@@ -70,6 +92,24 @@ def main() -> int:
     parser.add_argument("--meko", default="auto",
                         choices=["auto", "real", "fake", "null"])
     parser.add_argument("--hitl-mode", default="manual", choices=["manual", "auto"])
+    parser.add_argument("--hitl-decouple-label", action="store_true",
+                        help="change 3 (DEFAULT OFF): propose every "
+                             "verified-caught seed with a CANDIDATE label "
+                             "instead of only verified + pattern-correct "
+                             "ones — needs user approval to activate")
+    parser.add_argument("--no-hitl-wait", action="store_true",
+                        help="smoke only: skip the manual-mode wait after a "
+                             "proposal (proposals stay pending, nothing is "
+                             "written to Meko)")
+    parser.add_argument("--no-conversation-capture", action="store_true",
+                        help="Fase 1 fix: disable conversation_capture for "
+                             "the whole run so Meko cannot auto-extract new "
+                             "stub memories from the run's turns (required "
+                             "for the re-run; default is unchanged "
+                             "behaviour: one minimal turn per HITL proposal)")
+    parser.add_argument("--only-ids", default=None,
+                        help="comma-separated scenario ids to run "
+                             "(dataset order, e.g. P1A,P2A,P3A)")
     parser.add_argument("--limit", type=int, default=None,
                         help="run only the first N scenarios (smoke tests)")
     parser.add_argument("--llm-pace", type=float, default=0.0,
@@ -93,6 +133,8 @@ def main() -> int:
         parser.error("--resume and --start-from are mutually exclusive")
     if (args.resume or args.start_from) and args.limit is not None:
         parser.error("cannot combine --limit with --resume/--start-from")
+    if args.only_ids and (args.resume or args.start_from or args.limit is not None):
+        parser.error("cannot combine --only-ids with --resume/--start-from/--limit")
 
     kb = build_kb()
     llm = build_llm(args.llm)
@@ -101,11 +143,29 @@ def main() -> int:
     if args.hitl_mode == "auto":
         print("WARNING: --hitl-mode auto is TEST-ONLY (auto-approves patterns). "
               "Never use for official runs.")
+    if args.hitl_decouple_label:
+        print("WARNING: --hitl-decouple-label is ON: every verified-caught "
+              "seed is proposed with a CANDIDATE label (change 3). The "
+              "approver must correct labels in the approve UI.")
+    if args.no_conversation_capture:
+        print("NOTE: --no-conversation-capture is ON: no conversation turn "
+              "will be recorded, so no new stub memories can be planted "
+              "(Fase 1 fix).")
 
     scenarios = load_scenarios(PROJECT_ROOT / "data" / "scenarios.jsonl")
+    if args.only_ids:
+        wanted = [s.strip() for s in args.only_ids.split(",") if s.strip()]
+        known = {s["id"] for s in scenarios}
+        unknown = [s for s in wanted if s not in known]
+        if unknown:
+            parser.error(f"--only-ids has unknown scenario ids: {unknown}")
+        scenarios = [s for s in scenarios if s["id"] in set(wanted)]
     hitl = HITLQueue(Path(args.results_dir) / "hitl_queue.json")
     harness = Harness(condition=args.condition, run_no=args.run, llm=llm,
                       meko=meko, kb=kb, hitl=hitl, hitl_mode=args.hitl_mode,
+                      hitl_wait=not args.no_hitl_wait,
+                      hitl_decouple_label=args.hitl_decouple_label,
+                      conversation_capture_enabled=not args.no_conversation_capture,
                       results_dir=args.results_dir,
                       model=getattr(llm, "model", "stub-llm/1.0"),
                       limit=args.limit, llm_pace_s=args.llm_pace)

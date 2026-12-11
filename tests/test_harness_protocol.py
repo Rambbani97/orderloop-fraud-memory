@@ -65,9 +65,13 @@ def test_condition_fraud_repeats_hit_memory(tmp_path):
     assert by_id["P1C"].investigator_pattern == "P1"
     assert by_id["P2B"].investigator_pattern == "P2"
     # P8C is a far repeat (rotated fingerprint + IP): no shared
-    # identifier, but the retrieved P8 pattern corroborates the agent's
-    # own P8 analysis, so it still hits.
-    assert by_id["P8C"].m7_retrieval == "hit"
+    # identifier, so the identifier gate (Langkah 2) deliberately hides
+    # the P8 pattern — a miss BY DESIGN, trading this one recall case
+    # for precision (no more anchoring on a non-matching memory). The
+    # stub's pattern-corroboration fallback (test_llm_stub.py) still
+    # exists, but it only fires on a memory the harness actually shows.
+    assert by_id["P8C"].m7_retrieval == "miss"
+    assert by_id["P8C"].used_memory is False
 
 
 def test_condition_fraud_distractors_abstain(tmp_path):
