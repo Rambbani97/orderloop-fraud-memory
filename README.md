@@ -140,8 +140,7 @@ FRAUD/BASE ratio 0.221, bootstrap 95% CI [0.214, 0.228]).
 A 72-item stratified sample (12 per run; 36 BASE + 36 FRAUD, seed
 20261130) was rated by one human reviewer on a phone widget. The
 reviewer saw **no auto score, no suggestion, blank controls** — this is
-a **true blind human rating**, not AI-assisted. Full data (scores +
-per-item rows): goal `hidden_files/fraud-m8-rating-analysis.json`.
+a **true blind human rating**, not AI-assisted. Full data (scores + per-item rows): `results/m8-rating-analysis.json` in this repo.
 
 | | BASE | FRAUD |
 |---|------|-------|
@@ -349,8 +348,8 @@ scripts/
   approve_pending.py       approve/reject queued HITL items from the CLI
 tests/            pytest suite (dataset, mock, harness protocol, meko, stub)
 docs/
-  ARCHITECTURE.md  system design (Theme 2 text — stale, see note below)
-  METHODOLOGY.md   experiment design, metrics, threats to validity (Theme 2 text — stale)
+  ARCHITECTURE.md  system design (written for the Fraud theme)
+  METHODOLOGY.md   experiment design, metrics, threats to validity, FRAUD5 update
   MEKO_USAGE.md    how Meko is used (tools, datapacks, quotas)
 results/
   run-BASE{1,2,3}.jsonl + summaries   official BASE runs
@@ -363,9 +362,9 @@ results/
 
 > Note: `docs/ARCHITECTURE.md` and `docs/METHODOLOGY.md` are written
 > for the Fraud theme (Challenge 3). There is no Render deployment for
-> this submission — the demo is a static site on Hugging Face Static
-> Space, so `render.yaml` was removed (it referenced `app.server`,
-> which does not exist in this tree).
+> this submission — the demo is a static site (GitHub Pages, see
+> [Static demo](#static-demo)), so `render.yaml` was removed (it
+> referenced `app.server`, which does not exist in this tree).
 
 ## Rules that are load-bearing
 
