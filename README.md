@@ -178,7 +178,18 @@ BASE better on 14, tied on 12. Note the quality diffs are **not normal**
 by the bootstrap CI, which assumes no normality; both agree the gap is
 not significant. Token diffs are normal (W=0.97, p=0.42).
 
-### Headline finding: 4.5× cheaper, same quality — but not because of memory
+### Static demo
+
+Always-on static mirror (results, charts, methodology):
+https://rambbani97.github.io/orderloop-fraud-memory/demo.html
+Demo video: https://youtu.be/pKazprJ2pmo (Unlisted).
+Meko depth evidence: [docs/MEKO_DEPTH.md](docs/MEKO_DEPTH.md).
+
+![Challenge 3 results](docs/charts/polish-fraud-results.png)
+
+![Challenge 3 architecture](docs/charts/polish-fraud-arch.png)
+
+## Headline finding: 4.5× cheaper, same quality — but not because of memory
 
 FRAUD uses **4.52× fewer tokens at the same quality**: the auto-quality
 gap (−3.11) and the blind-human gap (+0.14) are both statistically
