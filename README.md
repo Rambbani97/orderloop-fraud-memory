@@ -182,7 +182,9 @@ not significant. Token diffs are normal (W=0.97, p=0.42).
 
 Always-on static mirror (results, charts, methodology):
 https://rambbani97.github.io/orderloop-fraud-memory/demo.html
-Demo video: https://youtu.be/pKazprJ2pmo (Unlisted).
+Demo video: [docs/videos/demo.mp4](docs/videos/demo.mp4) — 4-minute
+narrated walkthrough incl. the FRAUD6 replication (supersedes the
+earlier unlisted YouTube cut).
 Meko depth evidence: [docs/MEKO_DEPTH.md](docs/MEKO_DEPTH.md).
 
 ![Challenge 3 results](docs/charts/polish-fraud-results.png)
