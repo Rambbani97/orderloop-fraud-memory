@@ -245,14 +245,63 @@ alone; and H1 (+20 pp caught vs BASE) remains unmet — BASE caught is
 0.907, so +20 pp was never reachable. The narrower claim FRAUD5
 supports: with a working labeller, the memory loop actually runs.
 
+### Update — FRAUD6 replication, 18 Dec 2026
+
+FRAUD5 was a single run, so it was replicated once (FRAUD6, same
+datapack `orderloop-fraud-1`, same configuration: pattern cards,
+approver-corrected labels, conversation capture off, 108 searches,
+$0). The datapack already held the seven FRAUD5 patterns at start.
+Approver decisions this run: P1A/P3A/P4A/P5A/P6A/P8A and U-09
+rejected as duplicates (pattern already in memory); P7A approved
+with label corrected P1 → P7 (identifiers fp-77c2 / 103.152.118.x
+recur across P7A–C — the fraud-ring card), planting P7 for the
+first time.
+
+| Metric | FRAUD1–3 pooled | FRAUD5 | FRAUD6 |
+|---|---|---|---|
+| Repeat-hit rate | 0.125 | 0.250 (4/16) | **0.000 (0/16)** |
+| Caught-before-takeover | 0.947 | 0.800 (20/25) | 0.800 (20/25) |
+| Repeat scenarios caught | — | 11/16 | 12/16 |
+| False positives | 0 | 0/11 | 0/11 |
+| Pattern accuracy | 0.407 | 0.722 | **0.806** |
+| Quality-auto mean | 84.26 | 82.7 | 85.3 |
+| Tokens / scenario | 5,322 | 7,104 | 4,788 |
+
+What replicated: the labeller fix (pattern accuracy 0.722 / 0.806
+vs 0.407 pooled), the caught rate (20/25 in both runs; paired
+McNemar p = 1.0), zero false positives, perfect abstention on
+distractors/uniques, and pattern planting (eight patterns now in
+memory: P1, P3–P8, novel U-09; only P2 was never planted — the
+Investigator still anchors on P1 for P2A–C).
+
+What did **not** replicate: the repeat-hit rate. FRAUD6 scored
+0/16 (paired McNemar vs FRAUD5 p = 0.125); combined FRAUD5+6 is
+4/32 = 0.125, identical to the FRAUD1–3 pooled figure. Diagnosis
+from the traces: a hit needs the seed memory to be returned by
+retrieval, displayed by the identifier gate, and claimed as used
+by the Investigator. In FRAUD6, 15/16 repeats never had the seed
+memory returned/displayed (`memory_id` null) and 1/16 (P1B) had it
+returned but not claimed as used. Repeat catches (12/16) therefore
+came from pattern cards and signals, not retrieval hits — the same
+caveat FRAUD5 already carried. The bottleneck has moved: labelling
+and planting now work; retrieval ranking and use-attribution are
+the unproven link. Token cost fell to 4,788/scenario in FRAUD6
+because less memory context was surfaced — cheaper, but for the
+wrong reason. The honest claim after replication: the memory loop
+plants and labels reliably; a retrieval-hit benefit on repeats is
+**not** established.
+
 ## Limitations
 
 - **Labelling bottleneck (partly fixed in FRAUD5).** In FRAUD1–3
   pattern accuracy was 0.407 pooled and only P1 reached memory, so
   those runs measure the pipeline, not the memory effect. FRAUD5
   (pattern cards + approver-corrected labels) raised pattern accuracy
-  to 0.722 and planted seven patterns, but it is a single run, P2/P7
-  still anchor on P1, and approval timing contaminated P4B/P4C.
+  to 0.722 and planted seven patterns; the FRAUD6 replication held
+  pattern accuracy at 0.806 and planted P7, but repeat-hit fell to
+  0/16 — retrieval ranking and use-attribution, not labelling, are
+  now the unproven link (see FRAUD6 update above). P2 still anchors
+  on P1 and was never planted.
 - **Quality-auto is a rubric, not a gold standard.** The blind human
   rating is the independent check, and it is coarse (quick-tap scores);
   it rules out a large quality regression, nothing finer.
@@ -281,7 +330,7 @@ python scripts/run_experiment.py --condition BASE --run 1 --llm stub --meko null
 python scripts/run_experiment.py --condition FRAUD --run 1 --llm stub --meko fake --hitl-mode auto --limit 3 --results-dir /tmp/fraud-smoke-fraud
 
 # Test suite
-python -m pytest tests/ -q   # 93 passed
+python -m pytest tests/ -q   # 137 passed
 ```
 
 Smoke numbers come from a keyword-driven stub and are **not** official

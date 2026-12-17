@@ -392,6 +392,60 @@ loop actually runs — repeats after approval (P5B/C, P6B) were caught
 using planted memory — while anchoring on P1 (P2, P7) and
 memory-found-but-not-acted-on (P6C) are the remaining failure modes.
 
+## FRAUD6 replication — 18 Dec 2026
+
+One replication of the FRAUD5 configuration (`--hitl-decouple-label`,
+`--no-conversation-capture`, manual HITL, same datapack
+`orderloop-fraud-1`, Gemini `gemini-3.5-flash-lite`, temperature 0).
+The datapack started with the seven FRAUD5 patterns (P1, P3–P6, P8,
+novel U-09) plus the five denylisted stubs. The run was interrupted
+by a service restart at scenario 30/36 and finished with `--resume`
+(no scenario re-run; 108 `context_search` total, $0). Data:
+`results/run-FRAUD6.jsonl` + `run-FRAUD6-summary.{json,csv}`.
+
+Approver decisions (human approver, judged against the pattern
+cards and the signal sequence): P1A, P3A, P4A, P5A, P6A, P8A and
+U-09 rejected as duplicates (the pattern was already in memory from
+FRAUD5; U-09's candidate label `none` was judged wrong on the
+signals — session-cookie reuse + support-domain email change +
+gift-card drain is the novel U-09 pattern, already planted).
+P7A approved with label corrected P1 → P7: the investigator
+anchored on P1, but identifiers fp-77c2 / 103.152.118.44/.51 recur
+across P7A–C, which is the fraud-ring card. P7 was planted for the
+first time. P2 was never proposed (P2A labelled `none`; P2B/C
+anchored on P1/P3).
+
+| Metric | FRAUD1–3 pooled | FRAUD5 | FRAUD6 |
+|---|---|---|---|
+| Repeat-hit rate | 0.125 | 0.250 (4/16) | 0.000 (0/16) |
+| Caught-before-takeover | 0.947 | 0.800 (20/25) | 0.800 (20/25) |
+| Repeat scenarios caught | — | 11/16 | 12/16 |
+| False positives | 0 | 0/11 | 0/11 |
+| Pattern accuracy | 0.407 | 0.722 | 0.806 |
+| Quality-auto mean | 84.26 | 82.7 | 85.3 |
+| Tokens / scenario | 5,322 | 7,104 | 4,788 |
+
+Paired per-scenario tests FRAUD5 vs FRAUD6 (exact McNemar):
+caught-before-takeover discordant 3 vs 3, p = 1.0; repeat-hit
+discordant 4 vs 0, p = 0.125. Combined FRAUD5+6 repeat-hit is
+4/32 = 0.125 — identical to FRAUD1–3 pooled.
+
+Diagnosis of the zero repeat-hit: the hit metric requires the
+seed memory to be returned by retrieval, displayed under the
+identifier gate, and self-reported as used by the Investigator
+(`used_memory` in its plan). In FRAUD6, 15/16 repeats have
+`memory_id` null (seed memory never returned/displayed) and 1/16
+(P1B) returned the P1 memory (`b17df3a8…`, the same memory that
+produced a hit in FRAUD5) but the Investigator did not claim use.
+The four FRAUD5 hits (P1B, P1C, P6B, P6C) all missed in FRAUD6.
+Retrieval ranking and the use-attribution step are therefore the
+unstable link; labelling (0.722 → 0.806) and planting (8 patterns)
+replicated, and repeat catches held (11/16 → 12/16) on pattern
+cards and signals alone. Tokens fell because less memory context
+was surfaced. Conclusion: the FRAUD5 claim narrows further —
+"with a working labeller, patterns get planted" replicates;
+"planted patterns get retrieved and used on repeats" does not.
+
 ## Threats to validity
 
 - **Synthetic data.** Real fraud is messier; the dataset is a
