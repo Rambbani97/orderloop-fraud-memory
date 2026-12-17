@@ -15,6 +15,9 @@ users. The twist the data actually delivered: memory barely got exercised
 at all, and the savings came from somewhere else — see
 [Headline finding](#headline-finding) and [Limitations](#limitations).
 
+
+**Demo video:** [docs/videos/demo.mp4](docs/videos/demo.mp4) — 4-minute narrated walkthrough (problem, setup, results incl. FRAUD6 replication, honest costs).
+
 ## The idea in one paragraph
 
 An attacker logs in from Lagos on a new device, fails the password three
